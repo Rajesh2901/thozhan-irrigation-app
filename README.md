@@ -114,12 +114,22 @@ bun run start                # or: npm run start
 
 ---
 
-## 5. Production Build Settings for Cloudflare Pages
+## 5. Production Deployment on Cloudflare Workers + D1
 
-Wrangler configuration file [wrangler.jsonc](file:///C:/Users/rajes/.gemini/antigravity/scratch/cloned_repos/thozhan-irrigation-app/wrangler.jsonc) has been adjusted for Angular:
-- **Build command**: `ng build` (compiles production bundle)
-- **Output directory**: `./dist/browser` (target path for Cloudflare assets)
-- **Fallback routing**: `not_found_handling = "single-page-application"` (ensures Angular router works perfectly on deep page reloads)
+Wrangler configuration file `wrangler.jsonc` runs **both** the `./dist/browser` Angular SPA and the serverless API gateway (`worker/index.ts`) under the same domain (`thozhan.in`):
+- **Worker Entry**: `worker/index.ts` (`run_worker_first: true` routes `/api/v1/*` directly to the Worker so `POST /api/v1/auth/token/` and admin routes never hit static-asset `405` responses).
+- **Build command**: `npm run build` (`ng build`)
+- **Assets directory**: `./dist/browser` with `not_found_handling: "single-page-application"`.
+
+### Enabling Persistent Database & JWT Signing in Production
+1. **Bind Cloudflare D1 (`DB`)**:
+   - In Cloudflare Dashboard → **Workers & Pages** → `thozhan-irrigation-app` → **Settings** → **Bindings**, create/attach a D1 Database with Variable Name **`DB`** (or run `npx wrangler d1 create thozhan-db` and add `d1_databases` to `wrangler.jsonc`).
+   - On the first API request, `worker/index.ts` automatically creates tables (`admin_users`, `products`, `quotes`, `contacts`, `blog_posts`, `testimonials`) and seeds initial data.
+2. **Set Strong JWT Signing Secret**:
+   ```bash
+   npx wrangler secret put JWT_SECRET
+   ```
+   (Set a 32+ character random string so JWT sessions stay valid across all Cloudflare edge locations.)
 
 ---
 

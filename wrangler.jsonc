@@ -1,9 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thozhan-irrigation-app",
-  "compatibility_date": "2026-07-23",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-07-18",
   "assets": {
     "directory": "./dist/browser",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }
