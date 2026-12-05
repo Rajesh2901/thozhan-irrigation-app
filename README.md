@@ -26,23 +26,42 @@
 
 ---
 
-## 2. Administrator Credentials & Configuration
+## 2. Administrator Credentials, Security & Password Management
 
-### A. Local Setup (SQLite)
-Create an admin user by running:
+> [!IMPORTANT]
+> Never store live administrator passwords in tracked repository files or `README.md`. Keep local environment secrets in `backend_django/.env` and optional local credential notes in `ADMIN_CREDENTIALS.md` (both excluded via `.gitignore`).
+
+### A. Superadmin Setup (SQLite / PostgreSQL)
+Create or configure the primary superadmin user (`ThozhanMothi`, with full privileges over users, leads, products, and blog content) by running:
 ```bash
 cd backend_django
 python manage.py createsuperuser
 ```
-Follow the prompts to set:
-- **Username**: `admin`
-- **Email**: `admin@thozhan.com`
-- **Password**: (any strong password, e.g., `admin123`)
+Suggested non-secret configuration:
+- **Username**: `ThozhanMothi`
+- **Role**: Superadmin (`is_superuser=True`, `is_staff=True`)
+- **Password**: Set a strong, unique password (>= 12 chars, mixed case, digits, and symbols) via `createsuperuser` or your secrets manager.
 
-### B. Production Setup (PostgreSQL)
+### B. Updating & Rotating Admin Passwords
+You can rotate an admin password at any time using either method:
+1. **From the Admin Portal UI (Recommended)**:
+   - Sign in at `/admin/login`.
+   - Click **Rotate Password** in the sidebar footer to open the password modal, which validates your current password and enforces Django's `AUTH_PASSWORD_VALIDATORS` via `POST /api/v1/auth/change-password/`.
+2. **From Django CLI**:
+   ```bash
+   cd backend_django
+   .\.venv\Scripts\python.exe manage.py changepassword ThozhanMothi   # Windows
+   ```
+
+### C. Admin Portal Security Controls
+- **No Exposed Credentials**: `/admin/login` never renders or ships default passwords in client bundles.
+- **Session Verification & Auto-Lock**: `AdminLayoutComponent` verifies JWT sessions against `GET /api/v1/admin/me/` (`authGuard` also rejects expired/malformed JWTs), applies `<meta name="robots" content="noindex, nofollow">` on `/admin/*`, restricts **Users & DB** controls to `is_superuser`, and auto-logs out after 30 minutes of inactivity.
+- **Rate Limiting**: Auth token requests enforce DRF throttling (returns HTTP `429` feedback on excessive failed attempts).
+
+### D. Production Setup (PostgreSQL)
 To configure credentials on your live Django host (e.g. Render.com):
-1. Navigate to your database configuration terminal or run SSH console.
-2. Run `python manage.py createsuperuser` or set environmental variables for automatic superuser creation in your deployment script.
+1. Navigate to your host shell / SSH console.
+2. Run `python manage.py createsuperuser` or set environment variables cleanly from your host secret store (see `backend_django/.env.example`).
 
 ---
 

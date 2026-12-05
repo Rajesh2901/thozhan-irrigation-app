@@ -4,6 +4,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAdminUser, AllowAny
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.views.generic import TemplateView
 from django.shortcuts import get_object_or_404
 from .models import Product, SubsidyRule, QuoteRequest, ContactInquiry, BlogPost, Testimonial
@@ -353,6 +355,55 @@ class AdminDashboardStatsView(APIView):
                 .order_by('-count')[:5]
             ),
         })
+
+
+class AdminMeView(APIView):
+    """GET /api/v1/admin/me/ — Returns authenticated admin identity & role flags."""
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        u = request.user
+        return Response({
+            "username": u.username,
+            "email": u.email,
+            "is_superuser": bool(u.is_superuser),
+            "is_staff": bool(u.is_staff),
+        })
+
+
+class AdminChangePasswordView(APIView):
+    """POST /api/v1/auth/change-password/ — Authenticated admin password rotation."""
+    permission_classes = [IsAdminUser]
+
+    def post(self, request):
+        current_password = request.data.get("current_password", "")
+        new_password = request.data.get("new_password", "")
+
+        if not current_password or not new_password:
+            return Response(
+                {"detail": "Current password and new password are required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user = request.user
+        if not user.check_password(current_password):
+            return Response(
+                {"detail": "Current password is incorrect."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            validate_password(new_password, user=user)
+        except DjangoValidationError as exc:
+            return Response(
+                {"detail": " ".join(exc.messages)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user.set_password(new_password)
+        user.save(update_fields=["password"])
+        logger.info("Admin password rotated for user %s", user.username)
+        return Response({"status": "password_updated"})
 
 
 # ─────────────────────────────────────────────

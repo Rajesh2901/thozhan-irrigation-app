@@ -22,6 +22,8 @@ urlpatterns = [
     path('health/',           views.HealthCheckView.as_view(),      name='health-check'),
 
     # ── Admin-Protected Endpoints ────────────────────
-    path('admin/stats/', views.AdminDashboardStatsView.as_view(),   name='admin-stats'),
+    path('auth/change-password/', views.AdminChangePasswordView.as_view(), name='admin-change-password'),
+    path('admin/me/',             views.AdminMeView.as_view(),             name='admin-me'),
+    path('admin/stats/',          views.AdminDashboardStatsView.as_view(), name='admin-stats'),
     path('admin/', include(admin_router.urls)),
 ]

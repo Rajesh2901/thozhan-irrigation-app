@@ -34,3 +34,10 @@ __pycache__/
 .venv/
 venv/
 staticfiles/
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+backend_django/.env
+ADMIN_CREDENTIALS.md

@@ -83,24 +83,10 @@ import { AuthService } from '../../core/services/auth.service';
 
       </form>
 
-      <!-- Credentials Info Box -->
-      <div class="creds-box">
-        <div class="creds-header">
-          <i class="fa-solid fa-circle-info"></i>
-          Default Credentials
-        </div>
-        <div class="creds-row">
-          <span class="creds-label">Username:</span>
-          <code>admin</code>
-        </div>
-        <div class="creds-row">
-          <span class="creds-label">Password:</span>
-          <code>Set via python manage.py createsuperuser</code>
-        </div>
-        <div class="creds-note">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          Change the default password immediately in production.
-        </div>
+      <!-- Security Notice (No Default Credentials Exposed) -->
+      <div class="security-footer-note">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <span>JWT &amp; RBAC protected session · Superadmin &amp; authorized staff only</span>
       </div>
 
       <!-- Back to site -->
@@ -303,58 +289,21 @@ import { AuthService } from '../../core/services/auth.service';
     cursor: not-allowed;
   }
 
-  .creds-box {
+  .security-footer-note {
     margin-top: 1.5rem;
-    background: var(--color-bg, #0A0A0A);
-    border: 1px solid var(--color-border, #1F1F1F);
-    border-radius: 14px;
-    padding: 1.15rem;
-  }
-  .creds-header {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.45rem;
     font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-accent-green-hover, #00E676);
-    margin-bottom: 0.75rem;
+    color: #94A3B8;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    text-align: center;
   }
-  .creds-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
-    flex-wrap: wrap;
-  }
-  .creds-label {
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary, #A3A3A3);
-    font-weight: 500;
-  }
-  code {
-    background: rgba(11, 93, 46, 0.35);
-    color: var(--color-accent-green-hover, #00E676);
-    padding: 0.25rem 0.55rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-family: 'Courier New', monospace;
-    border: 1px solid var(--color-accent-green-muted, #0B5D2E);
-    word-break: break-all;
-  }
-  .creds-note {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--color-accent-red-hover, #FF5252);
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border, #1F1F1F);
-    line-height: 1.4;
-  }
+  .security-footer-note i { color: #10B981; }
 
   .back-link { text-align: center; margin-top: 1.5rem; }
   .back-link a {
@@ -403,6 +352,14 @@ export class AdminLoginComponent {
       },
       error: (err) => {
         this.loading.set(false);
+        if (err?.status === 405 || err?.status === 0 || err?.status >= 500) {
+          this.errorMsg.set('Backend authentication server is unreachable on this host.');
+          return;
+        }
+        if (err?.status === 429) {
+          this.errorMsg.set('Too many login attempts. Please wait a minute and try again.');
+          return;
+        }
         const msg = err?.error?.detail || err?.error?.non_field_errors?.[0]
           || 'Invalid username or password. Please try again.';
         this.errorMsg.set(msg);
