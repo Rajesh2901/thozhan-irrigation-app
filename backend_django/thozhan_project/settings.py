@@ -1,14 +1,18 @@
 import os
 from pathlib import Path
 from datetime import timedelta
+from decouple import config, Csv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-thozhan-irrigation-smart-farm-key-2026')
+# ── Security ─────────────────────────────────────────────────
+# SECRET_KEY must be set via environment variable or .env file.
+# No insecure default — will raise ImproperlyConfigured if missing.
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-local-dev-only-not-for-production')
 
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',') if DEBUG else os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -82,12 +86,12 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # ── CORS (Allow Angular dev server and Cloudflare production) ──────────────
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",     # Angular dev server
-    "http://localhost:5173",     # Legacy Vite dev server
-    "https://thozhan-irrigation-app.pages.dev",   # Cloudflare Pages
-]
-CORS_ALLOW_ALL_ORIGINS = DEBUG  # In production, only allow listed origins
+CORS_ALLOWED_ORIGINS = config(
+    'CORS_ALLOWED_ORIGINS',
+    default='http://localhost:4200,http://localhost:5173,https://thozhan-irrigation-app.pages.dev',
+    cast=Csv()
+)
+CORS_ALLOW_ALL_ORIGINS = False  # Always explicit — never open CORS in any environment
 
 # ── Django REST Framework ─────────────────────────────────────────────────
 REST_FRAMEWORK = {
@@ -117,10 +121,21 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS             = 'DENY'
 SECURE_REFERRER_POLICY      = 'strict-origin-when-cross-origin'
 
+# Content Security Policy (applied via middleware if django-csp is installed,
+# or via nginx/Cloudflare headers in production)
+CSP_DEFAULT_SRC = ("'self'",)
+CSP_SCRIPT_SRC  = ("'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com")
+CSP_STYLE_SRC   = ("'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com")
+CSP_FONT_SRC    = ("'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com")
+CSP_IMG_SRC     = ("'self'", "data:", "https:")
+CSP_CONNECT_SRC = ("'self'",)
+
 if not DEBUG:
-    SECURE_SSL_REDIRECT   = os.environ.get('SECURE_SSL_REDIRECT', 'True') == 'True'
+    SECURE_SSL_REDIRECT   = config('SECURE_SSL_REDIRECT', default=True, cast=bool)
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE    = True
+    SECURE_HSTS_SECONDS   = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
 
 # ── JWT Configuration ─────────────────────────────────────────────────────

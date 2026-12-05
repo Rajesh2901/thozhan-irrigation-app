@@ -31,9 +31,9 @@ interface DistrictLeadMetric {
       </div>
 
       <div class="header-cta-group">
-        <a href="http://localhost:8000/admin/" target="_blank" class="action-btn-outline" title="Open Django Superuser Admin">
-          <i class="fa-brands fa-python"></i>
-          <span>Django Core</span>
+        <a routerLink="/admin/products" class="action-btn-outline" title="Manage Products">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Manage Products</span>
         </a>
         <a routerLink="/admin/leads" class="action-btn-primary">
           <i class="fa-solid fa-users-gear"></i>
@@ -54,7 +54,7 @@ interface DistrictLeadMetric {
           </div>
         </div>
         <div class="kpi-body">
-          <div class="kpi-metric">{{ stats()?.total_farmers ?? 850 }}</div>
+          <div class="kpi-metric">{{ adminStats()?.total_farmers ?? recentLeads().length }}</div>
           <div class="kpi-trend up">
             <i class="fa-solid fa-arrow-trend-up"></i>
             <span>+14.2% YoY growth</span>
@@ -75,7 +75,7 @@ interface DistrictLeadMetric {
         </div>
       </div>
 
-      <!-- Card 2: Micro-Irrigation Installations -->
+      <!-- Card 2: Installations Done -->
       <div class="kpi-card" (mouseenter)="activeKpi.set('installations')">
         <div class="kpi-top">
           <span class="kpi-title">Installations Done</span>
@@ -84,7 +84,7 @@ interface DistrictLeadMetric {
           </div>
         </div>
         <div class="kpi-body">
-          <div class="kpi-metric">{{ stats()?.total_installations ?? 1200 }}+</div>
+          <div class="kpi-metric">{{ adminStats()?.completed_quotes ?? 0 }}+</div>
           <div class="kpi-trend up">
             <i class="fa-solid fa-arrow-trend-up"></i>
             <span>+8.6% this cycle</span>
@@ -105,19 +105,24 @@ interface DistrictLeadMetric {
         </div>
       </div>
 
-      <!-- Card 3: Estimated Subsidy Facilitated -->
-      <div class="kpi-card" (mouseenter)="activeKpi.set('subsidy')">
+      <!-- Card 3: Pending Leads -->
+      <div class="kpi-card" (mouseenter)="activeKpi.set('pending')">
         <div class="kpi-top">
-          <span class="kpi-title">Subsidy Facilitated</span>
+          <span class="kpi-title">Pending Leads</span>
           <div class="kpi-icon-pill amber">
-            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <i class="fa-solid fa-clock"></i>
           </div>
         </div>
         <div class="kpi-body">
-          <div class="kpi-metric">₹{{ formattedTotalSubsidy() }}</div>
+          <div class="kpi-metric">
+            {{ adminStats()?.pending_quotes ?? 0 }}
+            @if ((adminStats()?.pending_quotes ?? 0) > 0) {
+              <span class="pulse-dot"></span>
+            }
+          </div>
           <div class="kpi-trend neutral">
-            <i class="fa-solid fa-shield-check"></i>
-            <span>TN Horticulture Dept</span>
+            <i class="fa-solid fa-hourglass-half"></i>
+            <span>Awaiting review</span>
           </div>
         </div>
         <!-- SVG Sparkline -->
@@ -135,24 +140,24 @@ interface DistrictLeadMetric {
         </div>
       </div>
 
-      <!-- Card 4: Districts Coverage -->
-      <div class="kpi-card" (mouseenter)="activeKpi.set('districts')">
+      <!-- Card 4: Total Project Value -->
+      <div class="kpi-card" (mouseenter)="activeKpi.set('value')">
         <div class="kpi-top">
-          <span class="kpi-title">District Reach</span>
+          <span class="kpi-title">Total Project Value</span>
           <div class="kpi-icon-pill purple">
-            <i class="fa-solid fa-map-location-dot"></i>
+            <i class="fa-solid fa-indian-rupee-sign"></i>
           </div>
         </div>
         <div class="kpi-body">
-          <div class="kpi-metric">{{ stats()?.districts_covered ?? 18 }} <span class="metric-total">/ 38</span></div>
+          <div class="kpi-metric">₹{{ formattedProjectValue() }}</div>
           <div class="kpi-trend purple-trend">
-            <i class="fa-solid fa-location-crosshairs"></i>
-            <span>12 Yrs Hub: Dindigul</span>
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Cumulative pipeline</span>
           </div>
         </div>
         <!-- Progress bar visual -->
         <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" [style.width.%]="(18 / 38) * 100"></div>
+          <div class="progress-bar-fill" [style.width.%]="progressPct()"></div>
         </div>
       </div>
 
@@ -1057,6 +1062,7 @@ export class DashboardComponent implements OnInit {
 
   loading = signal(true);
   stats = signal<DashboardStats | null>(null);
+  adminStats = signal<any>(null);  // Rich stats from /api/v1/admin/stats/
   recentLeads = signal<QuoteLead[]>([]);
   activeKpi = signal<string>('farmers');
 
@@ -1136,8 +1142,45 @@ export class DashboardComponent implements OnInit {
     return total > 0 ? (total / 100000).toFixed(1) + ' Lakhs' : '1.84 Cr';
   });
 
+  formattedProjectValue = computed(() => {
+    const s = this.adminStats();
+    if (s?.total_project_value > 0) {
+      const crore = s.total_project_value / 10000000;
+      return crore >= 1 ? crore.toFixed(2) + ' Cr' : (s.total_project_value / 100000).toFixed(1) + ' L';
+    }
+    const leads = this.recentLeads();
+    const total = leads.reduce((sum, l) => sum + (Number(l.estimated_project_cost) || 0), 0);
+    return total > 0 ? (total / 100000).toFixed(1) + ' L' : '—';
+  });
+
+  progressPct = computed(() => {
+    const s = this.adminStats();
+    const total = s?.total_quotes ?? this.totalLeadsCount();
+    const completed = s?.completed_quotes ?? this.statusData().find(x => x.label === 'Completed')?.count ?? 0;
+    if (!total) return 0;
+    return Math.min(100, Math.round((completed / total) * 100));
+  });
+
   ngOnInit() {
     this.api.getDashboardStats().subscribe(s => this.stats.set(s));
+
+    // Load rich admin stats (requires auth token)
+    this.api.getAdminStats().subscribe(s => {
+      if (s) {
+        this.adminStats.set(s);
+        // Sync district metrics from real API data
+        if (s.top_districts?.length) {
+          this.districtMetrics.set(
+            s.top_districts.map((d: any) => ({
+              district: d.district,
+              leadCount: d.count,
+              subsidyLakhs: +(d.count * 1.8).toFixed(1),
+              acres: d.count * 4,
+            }))
+          );
+        }
+      }
+    });
 
     this.api.getQuoteLeads().subscribe(leads => {
       if (leads && leads.length > 0) {

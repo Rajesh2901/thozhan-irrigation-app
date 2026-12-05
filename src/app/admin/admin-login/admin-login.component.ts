@@ -10,10 +10,10 @@ import { AuthService } from '../../core/services/auth.service';
   template: `
   <div class="login-shell">
 
-    <!-- Animated Background -->
-    <div class="bg-orb bg-orb-1"></div>
-    <div class="bg-orb bg-orb-2"></div>
-    <div class="bg-orb bg-orb-3"></div>
+    <!-- Animated Portal Backdrop (Black / Green / Red) -->
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <div class="portal-halo-ring" aria-hidden="true"></div>
 
     <!-- Login Card -->
     <div class="login-card animate-fade">
@@ -51,8 +51,10 @@ import { AuthService } from '../../core/services/auth.service';
             <input [type]="showPw() ? 'text' : 'password'" id="password"
               formControlName="password" class="form-control" placeholder="••••••••"
               autocomplete="current-password" />
-            <button type="button" class="pw-toggle" (click)="showPw.set(!showPw())" tabindex="-1">
-              <i class="fa-solid" [class.fa-eye]="!showPw()" [class.fa-eye-slash]="showPw()"></i>
+            <button type="button" class="pw-toggle" (click)="showPw.set(!showPw())"
+              [attr.aria-label]="showPw() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="showPw()">
+              <i class="fa-solid" [class.fa-eye]="!showPw()" [class.fa-eye-slash]="showPw()" aria-hidden="true"></i>
             </button>
           </div>
           @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
@@ -115,7 +117,8 @@ import { AuthService } from '../../core/services/auth.service';
   .login-shell {
     min-height: 100vh;
     min-height: 100dvh;
-    background: radial-gradient(circle at 50% 20%, #23272D 0%, #1A1C1E 60%, #121416 100%);
+    background: radial-gradient(circle at 50% 35%, rgba(14, 165, 233, 0.14) 0%, rgba(99, 102, 241, 0.08) 42%, #070E1A 75%);
+    background-color: #070E1A;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     flex-direction: column;
@@ -123,7 +126,7 @@ import { AuthService } from '../../core/services/auth.service';
     justify-content: center;
     padding: 2.5rem 1.25rem;
     position: relative;
-    overflow-y: auto;
+    overflow: hidden;
     box-sizing: border-box;
   }
 
@@ -131,22 +134,37 @@ import { AuthService } from '../../core/services/auth.service';
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
-    filter: blur(80px);
+    filter: blur(85px);
     opacity: 0.2;
   }
-  .bg-orb-1 { width: 400px; height: 400px; background: radial-gradient(circle, #059669, transparent); top: -100px; right: -100px; }
-  .bg-orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, #10B981, transparent); bottom: -50px; left: -50px; }
-  .bg-orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, #3B82F6, transparent); top: 40%; left: 10%; opacity: 0.12; }
+  .bg-orb-1 { width: 420px; height: 420px; background: radial-gradient(circle, #0EA5E9, transparent); top: -120px; right: -100px; }
+  .bg-orb-2 { width: 320px; height: 320px; background: radial-gradient(circle, #F59E0B, transparent); bottom: -80px; left: -60px; opacity: 0.14; }
+
+  .portal-halo-ring {
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: rgba(56, 189, 248, 0.35);
+    border-bottom-color: rgba(251, 191, 36, 0.3);
+    pointer-events: none;
+    animation: loginPortalSpin 22s linear infinite;
+  }
+  @keyframes loginPortalSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
 
   .login-card {
     margin: auto 0;
-    background: #22252A;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    background: #0F172A;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 16px;
     padding: 2.25rem;
     width: 100%;
     max-width: 440px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.78), 0 0 36px rgba(14, 165, 233, 0.12);
     position: relative;
     z-index: 1;
     box-sizing: border-box;
@@ -154,14 +172,14 @@ import { AuthService } from '../../core/services/auth.service';
 
   .login-logo {
     background: #FFFFFF;
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 10px 16px;
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(251, 191, 36, 0.25);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
   .login-logo img { height: 48px; max-width: 100%; object-fit: contain; }
 
@@ -170,9 +188,9 @@ import { AuthService } from '../../core/services/auth.service';
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    color: #FCD34D;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38BDF8;
     font-size: 0.6875rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -181,20 +199,20 @@ import { AuthService } from '../../core/services/auth.service';
     border-radius: 999px;
     margin-bottom: 0.875rem;
   }
-  .login-header h1 { color: #FFFFFF; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.35rem; }
-  .login-header p { color: #B4D1C2; font-size: 0.85rem; line-height: 1.5; }
+  .login-header h1 { color: var(--color-text, #F5F5F5); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.35rem; }
+  .login-header p { color: var(--color-text-secondary, #A3A3A3); font-size: 0.85rem; line-height: 1.5; }
 
   .form-group label {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: #F5FFF8;
+    color: var(--color-text, #F5F5F5);
     font-size: 0.875rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
   }
   .form-group label i {
-    color: var(--brand-bright, #27C46A);
+    color: var(--color-accent-green-hover, #00E676);
     font-size: 0.875rem;
   }
 
@@ -204,25 +222,26 @@ import { AuthService } from '../../core/services/auth.service';
     padding: 0.75rem 1rem;
     font-size: 0.9375rem;
     font-family: inherit;
-    background: #17191C;
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--color-bg, #0A0A0A);
+    color: var(--color-text, #F5F5F5);
+    border: 1px solid var(--color-border, #1F1F1F);
     border-radius: 10px;
     outline: none;
-    transition: all 0.2s ease;
+    transition: border-color var(--motion-micro, 150ms) ease, box-shadow var(--motion-micro, 150ms) ease;
     box-sizing: border-box;
   }
   .form-control:focus {
-    border-color: #10B981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    border-color: var(--color-accent-green, #00C853);
+    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.25);
   }
   .form-control::placeholder {
-    color: #64748B;
+    color: var(--color-text-secondary, #A3A3A3);
+    opacity: 0.65;
   }
 
   .form-error {
     display: block;
-    color: #F87171;
+    color: var(--color-accent-red-hover, #FF5252);
     font-size: 0.75rem;
     font-weight: 600;
     margin-top: 0.35rem;
@@ -237,43 +256,57 @@ import { AuthService } from '../../core/services/auth.service';
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: #94A3B8;
+    color: var(--color-text-secondary, #A3A3A3);
     cursor: pointer;
     padding: 0.35rem;
     font-size: 0.95rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.15s;
+    transition: color var(--motion-micro, 150ms);
   }
-  .pw-toggle:hover { color: #FFFFFF; }
+  .pw-toggle:hover { color: var(--color-accent-green-hover, #00E676); }
 
   .error-alert {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #FCA5A5;
+    background: rgba(92, 26, 24, 0.45);
+    border: 1px solid var(--color-accent-red, #E53935);
+    color: var(--color-text, #F5F5F5);
     padding: 0.75rem 1rem;
     border-radius: 10px;
     font-size: 0.8125rem;
     font-weight: 600;
     margin-bottom: 1rem;
   }
+  .error-alert i { color: var(--color-accent-red-hover, #FF5252); }
 
   .btn-full {
     width: 100%;
     height: 48px;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
     border-radius: 12px;
+    background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+    color: #FFFFFF;
+    border: none;
+    transition: transform var(--motion-micro, 150ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)), box-shadow var(--motion-standard, 300ms);
+  }
+  .btn-full:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
+  }
+  .btn-full:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   .creds-box {
     margin-top: 1.5rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-bg, #0A0A0A);
+    border: 1px solid var(--color-border, #1F1F1F);
     border-radius: 14px;
     padding: 1.15rem;
   }
@@ -285,7 +318,7 @@ import { AuthService } from '../../core/services/auth.service';
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--brand-bright, #27C46A);
+    color: var(--color-accent-green-hover, #00E676);
     margin-bottom: 0.75rem;
   }
   .creds-row {
@@ -298,17 +331,17 @@ import { AuthService } from '../../core/services/auth.service';
   }
   .creds-label {
     font-size: 0.8125rem;
-    color: #B4D1C2;
+    color: var(--color-text-secondary, #A3A3A3);
     font-weight: 500;
   }
   code {
-    background: rgba(39, 196, 106, 0.15);
-    color: #4ADE80;
+    background: rgba(11, 93, 46, 0.35);
+    color: var(--color-accent-green-hover, #00E676);
     padding: 0.25rem 0.55rem;
     border-radius: 6px;
     font-size: 0.75rem;
     font-family: 'Courier New', monospace;
-    border: 1px solid rgba(39, 196, 106, 0.2);
+    border: 1px solid var(--color-accent-green-muted, #0B5D2E);
     word-break: break-all;
   }
   .creds-note {
@@ -316,10 +349,10 @@ import { AuthService } from '../../core/services/auth.service';
     align-items: center;
     gap: 0.5rem;
     font-size: 0.75rem;
-    color: #FCD34D;
+    color: var(--color-accent-red-hover, #FF5252);
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--color-border, #1F1F1F);
     line-height: 1.4;
   }
 
@@ -328,13 +361,13 @@ import { AuthService } from '../../core/services/auth.service';
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: #B4D1C2;
+    color: var(--color-text-secondary, #A3A3A3);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color var(--motion-micro, 150ms);
   }
-  .back-link a:hover { color: #FFFFFF; }
+  .back-link a:hover { color: var(--color-accent-green-hover, #00E676); }
   `]
 })
 export class AdminLoginComponent {

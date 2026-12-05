@@ -5,61 +5,61 @@
 
 /* ── CSS Custom Properties (Design Tokens) ───────────────── */
 :root {
-  /* Master Official Color Palette */
-  --primary-green:    #1E4620; /* Primary Agricultural Green */
-  --authority-blue:   #0066CC; /* Authority Blue */
-  --golden-yellow:    #FFCC00; /* Golden CTA Yellow */
+  /* Master Unified Color Palette (Midnight Slate + Hydro Sky Blue + Warm Amber) */
+  --primary-green:    #0F172A; /* Deep Midnight Slate */
+  --authority-blue:   #0284C7; /* Hydro Sky Blue */
+  --golden-yellow:    #F59E0B; /* Warm Harvest Amber CTA */
   --white:            #FFFFFF; /* Pure White */
-  --bg-light:         #F7F9F7; /* Light Background */
-  --surface-secondary:#F1F6F0; /* Soft Green Secondary Surface */
-  --soft-green:       #F1F6F0; /* Soft Green Secondary */
-  --text-primary:     #202820; /* Charcoal Primary Text */
-  --text-secondary:   #667085; /* Neutral Gray Supporting Text */
-  --border-color:     #E3E9E3; /* Border Color */
-  --color-success:    #238636; /* Success */
-  --color-warning:    #E5A000; /* Warning */
-  --color-error:      #D92D20; /* Error */
+  --bg-light:         #F8FAFC; /* Crisp Ice Slate Background */
+  --surface-secondary:#F1F5F9; /* Cool Slate Mist Secondary Surface */
+  --soft-green:       #F1F5F9; /* Unified Cool Mist Surface */
+  --text-primary:     #0F172A; /* Deep Slate Primary Text */
+  --text-secondary:   #475569; /* High-Contrast Slate Supporting Text */
+  --border-color:     #E2E8F0; /* Slate Border Color */
+  --color-success:    #0284C7; /* Hydro Active */
+  --color-warning:    #D97706; /* Amber Warning */
+  --color-error:      #E11D48; /* Crimson Error */
 
   /* Aliased Design Tokens for Full Component Compatibility */
-  --forest-deep:      #1E4620;
-  --forest-dark:      #132E15;
-  --brand-main:       #1E4620;
-  --brand-bright:     #2E6E32;
-  --mint-soft:        #F1F6F0;
-  --mint-subtle:      #F7F9F7;
-  --cream-warm:       #F1F6F0;
-  --cream-light:      #F7F9F7;
+  --forest-deep:      #0F172A;
+  --forest-dark:      #070E1A;
+  --brand-main:       #0284C7;
+  --brand-bright:     #38BDF8;
+  --mint-soft:        #EFF6FF;
+  --mint-subtle:      #F8FAFC;
+  --cream-warm:       #F1F5F9;
+  --cream-light:      #F8FAFC;
 
   /* Accent & Action Tokens */
-  --water-blue:       #0066CC;
-  --water-light:      #EBF3FA;
-  --cta-amber:        #FFCC00;
-  --cta-amber-text:   #202820;
-  --cta-amber-hover:  #E6B800;
-  --danger:           #D92D20;
-  --success:          #238636;
-  --warning:          #E5A000;
+  --water-blue:       #0284C7;
+  --water-light:      #E0F2FE;
+  --cta-amber:        #F59E0B;
+  --cta-amber-text:   #0F172A;
+  --cta-amber-hover:  #D97706;
+  --danger:           #E11D48;
+  --success:          #0284C7;
+  --warning:          #D97706;
 
   /* Text & Border Neutrals */
-  --text-muted:       #667085;
-  --text-dark:        #FFFFFF;
-  --text-dark-sub:    #D5E0D5;
-  --border-light:     #E3E9E3;
-  --border-subtle:    #EFF4EF;
-  --border-dark:      rgba(255, 255, 255, 0.15);
+  --text-muted:       #64748B;
+  --text-dark:        #F8FAFC;
+  --text-dark-sub:    #CBD5E1;
+  --border-light:     #E2E8F0;
+  --border-subtle:    #F1F5F9;
+  --border-dark:      rgba(148, 163, 184, 0.22);
 
   /* Legacy variables for Admin compatibility */
-  --bg-primary:       #132E15;
-  --bg-secondary:     #1E4620;
-  --bg-card:          rgba(30, 70, 32, 0.85);
-  --border-color-sub: rgba(255, 255, 255, 0.10);
-  --brand-400:        #2E6E32;
-  --brand-500:        #1E4620;
-  --brand-600:        #173819;
-  --brand-700:        #132E15;
-  --brand-800:        #0E210F;
-  --brand-900:        #081409;
-  --gold:             #FFCC00;
+  --bg-primary:       #070E1A;
+  --bg-secondary:     #0F172A;
+  --bg-card:          rgba(15, 23, 42, 0.88);
+  --border-color-sub: rgba(148, 163, 184, 0.14);
+  --brand-400:        #38BDF8;
+  --brand-500:        #0284C7;
+  --brand-600:        #0369A1;
+  --brand-700:        #0F172A;
+  --brand-800:        #0A1220;
+  --brand-900:        #050A14;
+  --gold:             #F59E0B;
 
   /* Sizing & Radius */
   --radius-sm:      8px;
@@ -78,6 +78,25 @@
   /* Transitions */
   --transition-fast:   all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Portal & Motion Design System (Black / Green / Red) ──── */
+  --color-bg:                 #0A0A0A;
+  --color-surface:            #141414;
+  --color-border:             #1F1F1F;
+  --color-accent-green:       #00C853;
+  --color-accent-green-hover: #00E676;
+  --color-accent-green-muted: #0B5D2E;
+  --color-accent-red:         #E53935;
+  --color-accent-red-hover:   #FF5252;
+  --color-accent-red-muted:   #5C1A18;
+  --color-text:               #F5F5F5;
+  --color-text-secondary:     #A3A3A3;
+
+  --motion-micro:             150ms;
+  --motion-standard:          300ms;
+  --motion-entrance:          600ms;
+  --ease-standard:            cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:              cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ── Reset & Base ─────────────────────────────────────────── */
@@ -274,9 +293,9 @@ img {
 }
 
 .eyebrow-dark {
-  background: rgba(39, 196, 106, 0.15);
+  background: rgba(56, 189, 248, 0.14);
   color: var(--brand-bright);
-  border: 1px solid rgba(39, 196, 106, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 .eyebrow-light {
@@ -356,16 +375,16 @@ img {
   box-shadow: 0 6px 18px rgba(245, 166, 35, 0.45);
 }
 
-/* Primary Green Button */
+/* Primary Action Button (Hydro Sky Blue) */
 .btn-primary {
   background-color: var(--brand-main);
   color: var(--white);
-  box-shadow: 0 4px 14px rgba(13, 107, 61, 0.3);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
 }
 .btn-primary:hover {
-  background-color: var(--forest-deep);
+  background-color: var(--brand-600);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(13, 107, 61, 0.4);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.42);
 }
 
 /* Secondary Button (Outline on Dark) */
@@ -447,7 +466,7 @@ img {
 }
 
 .card-dark {
-  background-color: rgba(8, 39, 29, 0.85);
+  background-color: rgba(15, 23, 42, 0.88);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -456,7 +475,7 @@ img {
 }
 .card-dark:hover {
   transform: translateY(-4px);
-  border-color: rgba(39, 196, 106, 0.4);
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 /* Legacy Glass Card compatibility for admin pages */
@@ -657,7 +676,54 @@ img {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── Accessibility & Focus ───────────────────────────────── */
+/* ── Accessibility, Skip Link, Route Transitions & Scroll Reveals ── */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--color-bg);
+  color: var(--color-accent-green-hover);
+  border: 2px solid var(--color-accent-green);
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--motion-micro) var(--ease-standard);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--motion-entrance) var(--ease-standard) var(--reveal-delay, 0ms),
+    transform var(--motion-entrance) var(--ease-standard) var(--reveal-delay, 0ms);
+}
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth Route Cross-Fade / Slide via View Transitions API */
+@keyframes routeFadeOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0; transform: translate3d(0, -8px, 0); }
+}
+@keyframes routeFadeIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+::view-transition-old(root) {
+  animation: routeFadeOut var(--motion-micro) var(--ease-standard) both;
+}
+::view-transition-new(root) {
+  animation: routeFadeIn var(--motion-standard) var(--ease-standard) both;
+}
+
 :focus-visible {
   outline: 2px solid var(--brand-main);
   outline-offset: 2px;
@@ -670,6 +736,14 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }
 

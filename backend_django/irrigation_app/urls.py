@@ -19,7 +19,9 @@ urlpatterns = [
     path('testimonials/',     views.TestimonialListView.as_view(),  name='testimonials'),
     path('contact/',          views.ContactFormView.as_view(),      name='contact'),
     path('stats/',            views.DashboardStatsView.as_view(),   name='stats'),
+    path('health/',           views.HealthCheckView.as_view(),      name='health-check'),
 
     # ── Admin-Protected Endpoints ────────────────────
+    path('admin/stats/', views.AdminDashboardStatsView.as_view(),   name='admin-stats'),
     path('admin/', include(admin_router.urls)),
 ]
