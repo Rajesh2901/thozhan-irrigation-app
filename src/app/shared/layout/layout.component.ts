@@ -29,19 +29,29 @@ const PUBLIC_NAV: NavItem[] = [
       <div class="container-wide top-announcement-inner">
         <div class="announcement-left">
           <span class="badge-tag">
-            <i class="fa-solid fa-certificate"></i> Government Authorized
+            <i class="fa-solid fa-certificate"></i> Thozhan Group
           </span>
           <span class="announcement-text">
-            PMKSY & TN Horticulture Micro-Irrigation Subsidy Assistance Partner
+            Since 2023 · Tradition + Technology = Prosperity
           </span>
         </div>
         <div class="announcement-right">
-          <a href="tel:9489528432" class="phone-link">
+          <a href="tel:9489528432" class="top-chip">
             <i class="fa-solid fa-phone"></i>
-            <span>Farmer Hotline: <strong>94895 28432</strong></span>
+            <span><strong>94895 28432</strong></span>
           </a>
-          <span class="divider">|</span>
-          <span class="location-text"><i class="fa-solid fa-location-dot"></i> Dindigul, Tamil Nadu</span>
+          <a href="mailto:thozhanirrigation@gmail.com" class="top-chip">
+            <i class="fa-solid fa-envelope"></i>
+            <span>thozhanirrigation&#64;gmail.com</span>
+          </a>
+          <a href="https://www.instagram.com/thozhanirrigation/" target="_blank" rel="noopener noreferrer" class="top-chip insta-chip" title="Instagram: thozhan irrigation">
+            <i class="fa-brands fa-instagram"></i>
+            <span>&#64;thozhan irrigation</span>
+          </a>
+          <span class="top-chip location-chip">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Seelapadi, Dindigul</span>
+          </span>
         </div>
       </div>
     </div>
@@ -53,11 +63,11 @@ const PUBLIC_NAV: NavItem[] = [
         <!-- Company Logo -->
         <a routerLink="/" class="brand-logo" (click)="closeMobileMenu()">
           <div class="logo-wrapper">
-            <img src="logo.png" alt="Thozhan Irrigation Logo" class="logo-image" />
+            <img src="logo.png" alt="Thozhan Irrigation & Group Logo" class="logo-image" />
           </div>
           <div class="brand-text">
             <span class="brand-name">தோழன் இரிகேஷன்</span>
-            <span class="brand-tagline">Thozhan Irrigation · Smart Farm Solutions</span>
+            <span class="brand-tagline">Thozhan Group · Irrigation &amp; Ventures</span>
           </div>
         </a>
 
@@ -88,21 +98,32 @@ const PUBLIC_NAV: NavItem[] = [
                 </a>
                 @if (showSolutions()) {
                   <div class="dropdown-panel" role="menu">
+                    <div class="dropdown-group-label">Thozhan Irrigation</div>
                     <a routerLink="/services" fragment="drip" class="dropdown-item" role="menuitem"
                        (click)="showSolutions.set(false)">
-                      <i class="fa-solid fa-faucet-drip" aria-hidden="true"></i> Drip Irrigation
+                      <i class="fa-solid fa-faucet-drip" aria-hidden="true"></i> Drip Irrigation Sales &amp; Service
                     </a>
-                    <a routerLink="/services" fragment="sprinkler" class="dropdown-item" role="menuitem"
+                    <a routerLink="/pricing" class="dropdown-item" role="menuitem"
                        (click)="showSolutions.set(false)">
-                      <i class="fa-solid fa-sprinkler" aria-hidden="true"></i> Sprinkler Systems
+                      <i class="fa-solid fa-landmark" aria-hidden="true"></i> Govt Subsidy (TANHODA)
                     </a>
-                    <a routerLink="/services" fragment="rain-gun" class="dropdown-item" role="menuitem"
+                    <a routerLink="/services" fragment="ventures" class="dropdown-item" role="menuitem"
                        (click)="showSolutions.set(false)">
-                      <i class="fa-solid fa-cloud-showers-water" aria-hidden="true"></i> Rain Gun
+                      <i class="fa-solid fa-tree" aria-hidden="true"></i> Landscaping &amp; Designing
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-group-label">Thozhan Ventures</div>
+                    <a routerLink="/services" fragment="ventures" class="dropdown-item" role="menuitem"
+                       (click)="showSolutions.set(false)">
+                      <i class="fa-solid fa-gears" aria-hidden="true"></i> Automation in Irrigation
                     </a>
                     <a routerLink="/services" fragment="solar" class="dropdown-item" role="menuitem"
                        (click)="showSolutions.set(false)">
-                      <i class="fa-solid fa-solar-panel" aria-hidden="true"></i> Solar Pump
+                      <i class="fa-solid fa-solar-panel" aria-hidden="true"></i> Solar Motors &amp; PVC Pipes
+                    </a>
+                    <a routerLink="/services" fragment="ventures" class="dropdown-item" role="menuitem"
+                       (click)="showSolutions.set(false)">
+                      <i class="fa-solid fa-car-side" aria-hidden="true"></i> Cars – Your Journey Partner
                     </a>
                   </div>
                 }
@@ -179,14 +200,24 @@ const PUBLIC_NAV: NavItem[] = [
         <!-- Column 1: Brand & Purpose -->
         <div class="footer-col brand-col">
           <div class="footer-logo-wrap">
-            <img src="logo.png" alt="Thozhan Irrigation" class="footer-logo" />
+            <img src="logo.png" alt="Thozhan Group & Thozhan Irrigation Logo" class="footer-logo" />
           </div>
           <p class="footer-desc">
-            Government-authorized micro-irrigation systems, subsidy processing, professional farm engineering, and reliable after-sales support across Tamil Nadu since 2012.
+            <strong>Thozhan Group</strong> — Innovative solutions for agriculture, automation and a better tomorrow across Tamil Nadu since 2023.
           </p>
+          <div class="footer-brands-box">
+            <div class="footer-brand-item">
+              <strong>Thozhan Irrigation (Est. 2023)</strong>
+              <span>– Water for Life · Proprietor: T. Jayachandran</span>
+            </div>
+            <div class="footer-brand-item">
+              <strong>Thozhan Ventures (Est. 2026)</strong>
+              <span>– Innovation for Growth · Proprietor: Mothilal S</span>
+            </div>
+          </div>
           <div class="footer-badge">
             <i class="fa-solid fa-certificate"></i>
-            <span>TN Horticulture & PMKSY Registered</span>
+            <span>TANHODA &amp; PMKSY Registered</span>
           </div>
           <div class="gstin-tag">GSTIN: 33BSXPJ5723P1ZX</div>
         </div>
@@ -196,49 +227,85 @@ const PUBLIC_NAV: NavItem[] = [
           <h4 class="footer-title">Navigation</h4>
           <ul class="footer-list">
             <li><a routerLink="/">Home</a></li>
-            <li><a routerLink="/about">About Us & Team</a></li>
-            <li><a routerLink="/services">Irrigation Solutions</a></li>
-            <li><a routerLink="/pricing">Pricing & Subsidy Plans</a></li>
-            <li><a routerLink="/blog">Farmer Guides & Blog</a></li>
-            <li><a routerLink="/contact">Contact & Site Visit</a></li>
+            <li><a routerLink="/about">About Thozhan Group</a></li>
+            <li><a routerLink="/services">Thozhan Irrigation</a></li>
+            <li><a routerLink="/services" fragment="ventures">Thozhan Ventures</a></li>
+            <li><a routerLink="/pricing">TANHODA &amp; PMKSY Subsidy</a></li>
+            <li><a routerLink="/blog">Farmer Guides &amp; Blog</a></li>
+            <li><a routerLink="/contact">Contact &amp; Site Visit</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Solutions -->
+        <!-- Column 3: Key Services -->
         <div class="footer-col">
-          <h4 class="footer-title">Solutions</h4>
+          <h4 class="footer-title">Our Key Services</h4>
           <ul class="footer-list">
-            <li><a routerLink="/services">Drip Irrigation Kits</a></li>
-            <li><a routerLink="/services">Micro Sprinkler Systems</a></li>
-            <li><a routerLink="/services">High-Throw Rain Guns</a></li>
-            <li><a routerLink="/services">Solar Agri Pumping</a></li>
-            <li><a routerLink="/pricing">100% Subsidy Small Farmer</a></li>
-            <li><a routerLink="/pricing">75% Subsidy Other Farmer</a></li>
+            <li><a routerLink="/services" fragment="drip">Drip Irrigation Solutions</a></li>
+            <li><a routerLink="/pricing">TANHODA Subsidy Support</a></li>
+            <li><a routerLink="/services" fragment="ventures">Landscaping &amp; Plantation</a></li>
+            <li><a routerLink="/services" fragment="ventures">Automation &amp; Solar Pumps</a></li>
+            <li><a routerLink="/services" fragment="ventures">PVC Pipes &amp; Fittings</a></li>
+            <li><a routerLink="/services" fragment="ventures">Cars – Your Journey Partner</a></li>
           </ul>
         </div>
 
-        <!-- Column 4: Contact & Office -->
+        <!-- Column 4: Consolidated Offices & Support -->
         <div class="footer-col contact-col">
-          <h4 class="footer-title">Head Office & Support</h4>
-          <div class="contact-entry">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>21-A, Vijaya Nagar, SSI ITI College Road, Seelapadi, Dindigul — 624 004, Tamil Nadu</span>
+          <h4 class="footer-title">Offices &amp; Support</h4>
+
+          <div class="footer-office-cards">
+            <!-- Division 1: Thozhan Irrigation -->
+            <div class="footer-office-card office-emerald">
+              <div class="office-card-head">
+                <strong>Thozhan Irrigation</strong>
+                <span class="office-tag tag-emerald">Est. 2023 · T. Jayachandran</span>
+              </div>
+              <p class="office-addr">
+                <i class="fa-solid fa-location-dot"></i>
+                21A Vijaya Nagar, SSI ITI College, Seelapadi, Dindigul - 624004
+              </p>
+              <div class="office-links">
+                <a href="tel:9489528432"><i class="fa-solid fa-phone"></i> 94895 28432</a>
+                <a href="mailto:thozhanirrigation@gmail.com"><i class="fa-solid fa-envelope"></i> thozhanirrigation&#64;gmail.com</a>
+                <a href="https://www.instagram.com/thozhanirrigation/" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-instagram"></i> Insta: thozhan irrigation
+                </a>
+              </div>
+            </div>
+
+            <!-- Division 2: Thozhan Ventures -->
+            <div class="footer-office-card office-blue">
+              <div class="office-card-head">
+                <strong>Thozhan Ventures</strong>
+                <span class="office-tag tag-blue">Est. 2026 · Mothilal S</span>
+              </div>
+              <p class="office-addr">
+                <i class="fa-solid fa-building"></i>
+                29 Sathya Nagar, Chettinayakanpatti Road, Collectorate Back Side, Dindigul - 624004
+              </p>
+              <div class="office-links">
+                <a href="tel:9443880432"><i class="fa-solid fa-phone"></i> +91 94438 80432</a>
+                <a href="mailto:thozhanventures@gmail.com"><i class="fa-solid fa-envelope"></i> thozhanventures&#64;gmail.com</a>
+              </div>
+            </div>
           </div>
-          <div class="contact-entry">
-            <i class="fa-solid fa-phone"></i>
-            <a href="tel:9489528432">94895 28432</a> / <a href="tel:9443224855">94432 24855</a>
-          </div>
-          <div class="contact-entry">
-            <i class="fa-brands fa-whatsapp"></i>
-            <a href="https://wa.me/919489528432" target="_blank" rel="noopener noreferrer">+91 94895 28432</a>
-          </div>
-          <div class="contact-entry">
-            <i class="fa-solid fa-envelope"></i>
-            <a href="mailto:thozhanirrigation@gmail.com">thozhanirrigation&#64;gmail.com</a>
-          </div>
-          <div class="contact-entry">
-            <i class="fa-regular fa-clock"></i>
-            <span>Mon – Sat: 9:00 AM – 6:00 PM IST</span>
+
+          <div class="footer-hours-row">
+            <span><i class="fa-regular fa-clock"></i> Mon – Sat: 9:00 AM – 6:00 PM IST</span>
+            <div class="footer-social-row">
+              <a href="https://www.instagram.com/thozhanirrigation/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram: thozhan irrigation">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://wa.me/919489528432" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="mailto:thozhanirrigation@gmail.com" class="social-pill" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a href="https://thozhan.in" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Website">
+                <i class="fa-solid fa-globe"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -247,7 +314,7 @@ const PUBLIC_NAV: NavItem[] = [
       <div class="footer-bottom">
         <div class="container-wide footer-bottom-inner">
           <p class="copyright">
-            © 2026 Thozhan Irrigation. All rights reserved.
+            © 2026 Thozhan Group (Thozhan Irrigation &amp; Thozhan Ventures). Agriculture Today... A Prosperous Tomorrow...
           </p>
           <p class="subsidy-disclaimer">
             *Note: Government subsidies are subject to land verification (Patta/Chitta) and guidelines issued by the Tamil Nadu Horticulture Department & PMKSY scheme.
@@ -308,18 +375,23 @@ const PUBLIC_NAV: NavItem[] = [
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
   .announcement-left, .announcement-right {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.55rem;
+    white-space: nowrap;
+  }
+  .announcement-text {
+    font-size: 0.76rem;
+    color: #CBD5E1;
   }
   .badge-tag {
     background: rgba(14, 165, 233, 0.16);
     color: #38BDF8;
     border: 1px solid rgba(56, 189, 248, 0.35);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -329,18 +401,30 @@ const PUBLIC_NAV: NavItem[] = [
     align-items: center;
     gap: 0.35rem;
   }
-  .phone-link {
-    color: #F8FAFC;
-    font-weight: 600;
-    display: flex;
+  .top-chip {
+    display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    transition: color var(--motion-micro) var(--ease-standard);
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
   }
-  .phone-link:hover { color: #38BDF8; }
-  .phone-link strong { color: #FBBF24; }
-  .divider { color: rgba(148, 163, 184, 0.35); }
-  .location-text { font-size: 0.75rem; color: #94A3B8; }
+  .top-chip:hover {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.38);
+    color: #38BDF8;
+  }
+  .top-chip strong { color: #FBBF24; }
+  .top-chip i { color: #38BDF8; font-size: 0.74rem; }
+  .insta-chip i { color: #F472B6; }
+  .location-chip { color: #94A3B8; cursor: default; }
+  .location-chip:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(148, 163, 184, 0.18); color: #94A3B8; }
 
   /* ── Main Sticky Header (Midnight Slate Glass + Hydro Cyan + Amber) ── */
   .main-header {
@@ -548,9 +632,90 @@ const PUBLIC_NAV: NavItem[] = [
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1.25fr 2fr;
-    gap: 3rem;
+    grid-template-columns: 1.55fr 0.85fr 0.95fr 2.25fr;
+    gap: 2.25rem;
     margin-bottom: 3.5rem;
+  }
+  .footer-office-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .footer-office-card {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-top: 3px solid #10B981;
+    border-radius: var(--radius-md);
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .footer-office-card.office-blue {
+    border-top-color: #38BDF8;
+  }
+  .office-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .office-card-head strong {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #F8FAFC;
+  }
+  .office-tag {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+  }
+  .tag-emerald { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .tag-blue { background: rgba(56, 189, 248, 0.14); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .office-addr {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #CBD5E1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .office-addr i { color: #38BDF8; margin-top: 0.2rem; flex-shrink: 0; }
+  .office-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.79rem;
+  }
+  .office-links a {
+    color: #E2E8F0;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .office-links a i { color: #38BDF8; width: 14px; text-align: center; }
+  .office-links a:hover { color: #FBBF24; }
+  .footer-hours-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: #94A3B8;
+  }
+  .footer-hours-row span i { color: #38BDF8; margin-right: 0.35rem; }
+  @media (max-width: 1200px) {
+    .footer-grid { grid-template-columns: 1.4fr 0.9fr 1fr 1.8fr; gap: 1.75rem; }
+    .footer-office-cards { grid-template-columns: 1fr; }
+    .location-chip { display: none; }
   }
   .footer-logo-wrap {
     background: #FFFFFF;
@@ -743,14 +908,70 @@ const PUBLIC_NAV: NavItem[] = [
     top: calc(100% + 10px);
     left: 50%;
     transform: translateX(-50%);
-    min-width: 210px;
+    min-width: 265px;
     background: #0F172A;
     border: 1px solid rgba(56, 189, 248, 0.28);
     border-radius: var(--radius-md);
     box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55);
-    padding: 0.5rem;
+    padding: 0.55rem;
     z-index: 1100;
     animation: fadeIn 0.15s ease;
+  }
+  .dropdown-group-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38BDF8;
+    padding: 0.35rem 0.75rem 0.25rem;
+  }
+  .dropdown-divider {
+    height: 1px;
+    background: rgba(148, 163, 184, 0.18);
+    margin: 0.35rem 0.5rem;
+  }
+  .footer-brands-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    margin-bottom: 1rem;
+  }
+  .footer-brand-item {
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .footer-brand-item strong {
+    color: #38BDF8;
+  }
+  .footer-social-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+  .social-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #38BDF8;
+    transition: all 0.2s ease;
+  }
+  .social-pill:hover {
+    background: #38BDF8;
+    color: #0F172A;
+    transform: translateY(-2px);
   }
   .dropdown-item {
     display: flex;

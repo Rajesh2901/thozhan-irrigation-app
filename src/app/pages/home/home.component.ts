@@ -5,12 +5,13 @@ import { ApiService } from '../../core/services/api.service';
 import { DashboardStats, Testimonial, Product } from '../../core/models/interfaces';
 import { PortalGatewayComponent } from '../../shared/components/portal-gateway/portal-gateway.component';
 import { IrrigationHeroCanvasComponent } from '../../shared/components/irrigation-hero-canvas/irrigation-hero-canvas.component';
+import { FieldAssistantStudioComponent } from '../../shared/components/field-assistant-studio/field-assistant-studio.component';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, PortalGatewayComponent, IrrigationHeroCanvasComponent, ScrollRevealDirective],
+  imports: [RouterLink, DecimalPipe, PortalGatewayComponent, IrrigationHeroCanvasComponent, FieldAssistantStudioComponent, ScrollRevealDirective],
   template: `
   <div class="home-wrapper">
 
@@ -25,35 +26,38 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
           <div class="hero-trust-row" role="note" aria-label="Credentials">
             <span class="trust-badge">
               <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-              TN Horticulture Authorized
+              TANHODA &amp; PMKSY Authorized
             </span>
-            <span class="trust-badge">GSTIN: 33BSXPJ5723P1ZX</span>
+            <span class="trust-badge trust-badge-gold">
+              <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+              Tradition + Technology = Prosperity
+            </span>
             <span class="trust-badge">
               <i class="fa-solid fa-calendar" aria-hidden="true"></i>
-              Since 2012
+              Since 2023 • GSTIN Registered
             </span>
           </div>
 
           <!-- Headline -->
           <h1 class="hero-headline">
-            Smart Irrigation,<br>
-            <span class="hero-highlight">Government Funded</span>
+            Growing Together<br>
+            <span class="hero-highlight">Through Irrigation &amp; Innovation</span>
           </h1>
 
           <!-- Subheadline -->
           <p class="hero-sub">
-            Tamil Nadu's leading PMKSY micro-irrigation partner. Install precision drip, sprinkler, rain gun, or solar pump systems — with up to <strong>100% government subsidy</strong> for small farmers.
+            Smart Irrigation, Agriculture Solutions, Automation and Reliable Products across Tamil Nadu. Uniting <strong>Thozhan Irrigation</strong> (Est. 2023) &amp; <strong>Thozhan Ventures</strong> (Est. 2026) — with up to <strong>100% government subsidy</strong> under TANHODA &amp; PMKSY.
           </p>
 
           <!-- CTA Buttons -->
           <div class="hero-actions" role="group" aria-label="Primary actions">
-            <a routerLink="/pricing" class="btn btn-amber btn-lg" aria-label="Check subsidy eligibility">
-              <i class="fa-solid fa-calculator" aria-hidden="true"></i>
-              Check Subsidy Eligibility →
+            <a routerLink="/contact" class="btn btn-amber btn-lg" aria-label="Enquire now">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Enquire Now →
             </a>
-            <a routerLink="/services" class="btn btn-outline-dark btn-lg" aria-label="View equipment">
+            <a routerLink="/services" class="btn btn-outline-dark btn-lg" aria-label="Explore products and services">
               <i class="fa-solid fa-faucet-drip" aria-hidden="true"></i>
-              View Equipment
+              Products &amp; Services
             </a>
             <a href="tel:9489528432" class="btn btn-hydro btn-lg" aria-label="Call us">
               <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -79,7 +83,7 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="hero-stat" role="listitem">
-              <div class="stat-num">{{ stats()?.years_experience || 14 }}+</div>
+              <div class="stat-num">{{ stats()?.years_experience || 3 }}+</div>
               <div class="stat-lbl">Years Exp.</div>
             </div>
           </div>
@@ -92,58 +96,241 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
       </div>
     </section>
 
-    <!-- ── 2. SERVICES GRID ──────────────────────────────────────── -->
+    <!-- ── 1B. TWO OPERATING BRANDS: THOZHAN IRRIGATION & THOZHAN VENTURES ── -->
+    <section class="section section-divisions" aria-label="Thozhan Group Divisions">
+      <div class="container-wide">
+        <div class="divisions-grid">
+
+          <!-- Left Division: THOZHAN IRRIGATION (Founded 2023 · T. Jayachandran) -->
+          <article class="division-card division-emerald" appScrollReveal [revealDelay]="0">
+            <div class="division-head division-head-emerald">
+              <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+              <span>THOZHAN IRRIGATION</span>
+              <span class="division-head-pill">Est. 2023 • T. Jayachandran</span>
+            </div>
+
+            <div class="division-split-body">
+              <!-- Visual Brand Showcase Panel -->
+              <div class="brand-poster-box poster-emerald">
+                <div class="poster-logo-stage">
+                  <img src="logo.png" alt="Thozhan Irrigation Tamil Logo" class="poster-logo-img" />
+                </div>
+                <p class="poster-tamil-motto">நீர் சேமிப்பு | விவசாய மேம்பாடு | வளமான எதிர்காலம்</p>
+                <div class="poster-contact-mini">
+                  <span><i class="fa-solid fa-user-tie"></i> Proprietor: <strong>T. Jayachandran</strong></span>
+                  <span><i class="fa-solid fa-phone"></i> 94895 28432</span>
+                  <span><i class="fa-solid fa-envelope"></i> thozhanirrigation&#64;gmail.com</span>
+                  <span><i class="fa-brands fa-instagram"></i> Insta: thozhan irrigation</span>
+                  <span><i class="fa-solid fa-location-dot"></i> 21A Vijaya Nagar, SSI ITI College, Seelapadi, Dindigul - 624004</span>
+                </div>
+              </div>
+
+              <!-- 5 Core Capabilities -->
+              <div class="division-services-col">
+                <p class="division-motto motto-emerald">Water Every Drop... Grow Every Crop...</p>
+                <ul class="division-icon-list">
+                  <li><span class="d-ico ico-green"><i class="fa-solid fa-droplet"></i></span><span>Drip Irrigation</span></li>
+                  <li><span class="d-ico ico-green"><i class="fa-solid fa-cloud-showers-heavy"></i></span><span>Sprinkler Systems</span></li>
+                  <li><span class="d-ico ico-green"><i class="fa-solid fa-landmark"></i></span><span>Government Subsidy Support (TANHODA)</span></li>
+                  <li><span class="d-ico ico-green"><i class="fa-solid fa-tree"></i></span><span>Landscaping &amp; Plantation</span></li>
+                  <li><span class="d-ico ico-green"><i class="fa-solid fa-compass-drafting"></i></span><span>Irrigation Design &amp; Consulting</span></li>
+                </ul>
+                <div class="division-actions-row">
+                  <a routerLink="/services" class="division-cta cta-emerald">
+                    <span>Know More</span><i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                  <a routerLink="/pricing" class="division-cta cta-subtle-green">
+                    <i class="fa-solid fa-calculator"></i><span>Check Subsidy</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Division: THOZHAN VENTURES (Founded 2026 · Mothilal S) -->
+          <article class="division-card division-blue" appScrollReveal [revealDelay]="90">
+            <div class="division-head division-head-blue">
+              <i class="fa-solid fa-gears" aria-hidden="true"></i>
+              <span>THOZHAN VENTURES</span>
+              <span class="division-head-pill">Est. 2026 • Mothilal S</span>
+            </div>
+
+            <div class="division-split-body">
+              <!-- Visual TV Emblem Brand Card -->
+              <div class="brand-poster-box poster-blue">
+                <div class="tv-badge-banner">
+                  <div class="tv-monogram" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="52" height="52">
+                      <circle cx="32" cy="32" r="29" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+                      <path d="M18 22 H34 V27 H28.5 V44 H23.5 V27 H18 Z" fill="#10B981"/>
+                      <path d="M35 22 L41 44 H45.5 L51.5 22 H46.5 L43.2 36 L40 22 Z" fill="#38BDF8"/>
+                    </svg>
+                  </div>
+                  <div class="tv-titles">
+                    <span class="tv-ta">தோழன் வென்ச்சர்ஸ்</span>
+                    <strong class="tv-en">THOZHAN VENTURES</strong>
+                  </div>
+                </div>
+                <p class="poster-tamil-motto poster-blue-motto">Build. Automate. Innovate. · Innovation for Growth</p>
+                <div class="poster-contact-mini mini-blue">
+                  <span><i class="fa-solid fa-user-tie"></i> Proprietor: <strong>Mothilal S</strong></span>
+                  <span><i class="fa-solid fa-phone"></i> +91 94438 80432</span>
+                  <span><i class="fa-solid fa-envelope"></i> thozhanventures&#64;gmail.com</span>
+                  <span><i class="fa-solid fa-location-dot"></i> 29 Sathya Nagar, Chettinayakanpatti Road, Collectorate Back Side, Dindigul - 624004</span>
+                </div>
+              </div>
+
+              <!-- 5 Core Capabilities -->
+              <div class="division-services-col">
+                <p class="division-motto motto-blue">Automation · Pipes · Solar · Motors</p>
+                <ul class="division-icon-list">
+                  <li><span class="d-ico ico-blue"><i class="fa-solid fa-gears"></i></span><span>Automation</span></li>
+                  <li><span class="d-ico ico-blue"><i class="fa-solid fa-grip-lines"></i></span><span>PVC &amp; HDPE Pipes</span></li>
+                  <li><span class="d-ico ico-blue"><i class="fa-solid fa-solar-panel"></i></span><span>Solar Pumps</span></li>
+                  <li><span class="d-ico ico-blue"><i class="fa-solid fa-fan"></i></span><span>Motors &amp; Pumps</span></li>
+                  <li><span class="d-ico ico-blue"><i class="fa-solid fa-wrench"></i></span><span>Plumbing &amp; Irrigation Accessories</span></li>
+                </ul>
+                <div class="division-actions-row">
+                  <a routerLink="/services" fragment="ventures" class="division-cta cta-blue">
+                    <span>Explore Ventures</span><i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                  <a routerLink="/contact" class="division-cta cta-subtle-blue">
+                    <i class="fa-solid fa-envelope"></i><span>Enquire Now</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Why Choose Thozhan Group? (5-Card Trust Ribbon from Reference) -->
+        <div class="why-group-strip" aria-label="Why Choose Thozhan Group">
+          <div class="why-group-heading">
+            <h2>Why Choose Thozhan Group?</h2>
+            <span>Agriculture Today... A Prosperous Tomorrow...</span>
+          </div>
+          <div class="why-5-grid">
+            <div class="why-5-card">
+              <i class="fa-solid fa-seedling"></i>
+              <span>Expertise in Agriculture &amp; Irrigation</span>
+            </div>
+            <div class="why-5-card">
+              <i class="fa-solid fa-handshake"></i>
+              <span>Government Subsidy Support (TANHODA)</span>
+            </div>
+            <div class="why-5-card">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Quality Products &amp; Reliable Service</span>
+            </div>
+            <div class="why-5-card">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Innovation &amp; Automation Solutions</span>
+            </div>
+            <div class="why-5-card">
+              <i class="fa-solid fa-users"></i>
+              <span>Grow Together with Farmers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 1C. INTERACTIVE LIVE VIDEO GUIDE & FIELD ANIMATION STUDIO ─────────────── -->
+    <app-field-assistant-studio id="studio" />
+
+    <!-- ── 2. OUR KEY SERVICES (8-CARD COMPLETE PORTFOLIO) ────────────────────────── -->
     <section class="section section-light services-section" id="services" aria-labelledby="services-heading">
       <div class="container-wide">
         <div class="section-header">
           <span class="section-eyebrow eyebrow-light">
-            <i class="fa-solid fa-seedling" aria-hidden="true"></i> What We Offer
+            <i class="fa-solid fa-seedling" aria-hidden="true"></i> Products &amp; Services
           </span>
-          <h2 class="section-title" id="services-heading">Complete Irrigation Solutions</h2>
+          <h2 class="section-title" id="services-heading">Our Key Solutions</h2>
           <p class="section-subtitle">
-            End-to-end systems engineered for every crop type, water source, and farm size in Tamil Nadu.
+            Complete agricultural irrigation, TANHODA subsidy consulting, automation, piping, solar pumps &amp; accessories under Thozhan Group.
           </p>
         </div>
 
         <div class="services-grid" role="list">
-          <!-- Drip Irrigation -->
+          <!-- 1. Drip Irrigation -->
           <article class="service-card" role="listitem" appScrollReveal [revealDelay]="0">
             <div class="service-icon-circle service-icon-green" aria-hidden="true">
               <i class="fa-solid fa-faucet-drip"></i>
             </div>
-            <h3 class="service-title">Drip Irrigation</h3>
-            <p class="service-desc">Precision water delivery direct to roots. 40-60% water saving. Ideal for vegetable, fruit, and plantation crops.</p>
-            <a routerLink="/services" class="service-link" aria-label="Learn more about drip irrigation">→ Learn More</a>
+            <h3 class="service-title">Drip Irrigation Systems</h3>
+            <p class="service-desc">Precision root-zone inline &amp; online drip laterals saving 40–60% water across horticulture crops.</p>
+            <a routerLink="/services" fragment="drip" class="service-link">→ Explore Drip Kits</a>
           </article>
 
-          <!-- Sprinkler System -->
-          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="80">
+          <!-- 2. Sprinkler Systems -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="60">
             <div class="service-icon-circle service-icon-blue" aria-hidden="true">
               <i class="fa-solid fa-cloud-showers-heavy"></i>
             </div>
-            <h3 class="service-title">Sprinkler System</h3>
-            <p class="service-desc">Uniform overhead irrigation for large fields. Perfect for paddy, groundnut, and open field crops.</p>
-            <a routerLink="/services" class="service-link" aria-label="Learn more about sprinkler systems">→ Learn More</a>
+            <h3 class="service-title">Sprinkler Systems</h3>
+            <p class="service-desc">Overhead &amp; micro-sprinkler networks for uniform moisture distribution across open &amp; nursery crops.</p>
+            <a routerLink="/services" fragment="sprinkler" class="service-link">→ View Sprinklers</a>
           </article>
 
-          <!-- Rain Gun -->
-          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="160">
-            <div class="service-icon-circle service-icon-cyan" aria-hidden="true">
-              <i class="fa-solid fa-cloud-showers-water"></i>
+          <!-- 3. Government Subsidy Support (TANHODA) -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="120">
+            <div class="service-icon-circle service-icon-teal" aria-hidden="true">
+              <i class="fa-solid fa-landmark"></i>
             </div>
-            <h3 class="service-title">Rain Gun</h3>
-            <p class="service-desc">High-throw 360° rotating gun for 15-30m radius coverage. Sugarcane, maize, and large plots.</p>
-            <a routerLink="/services" class="service-link" aria-label="Learn more about rain gun irrigation">→ Learn More</a>
+            <h3 class="service-title">TANHODA Subsidy Support</h3>
+            <p class="service-desc">Patta, Chitta &amp; PMKSY portal clearance for up to 100% small farmer and 75% other farmer subsidies.</p>
+            <a routerLink="/pricing" class="service-link">→ Check Eligibility</a>
           </article>
 
-          <!-- Solar Pump -->
+          <!-- 4. Landscaping & Irrigation Design -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="180">
+            <div class="service-icon-circle service-icon-emerald" aria-hidden="true">
+              <i class="fa-solid fa-tree"></i>
+            </div>
+            <h3 class="service-title">Landscaping &amp; Design</h3>
+            <p class="service-desc">Farm estate plantations, pop-up turf watering &amp; hydraulic pressure-calibrated field engineering.</p>
+            <a routerLink="/contact" class="service-link">→ Book Field Design</a>
+          </article>
+
+          <!-- 5. Irrigation Automation -->
           <article class="service-card" role="listitem" appScrollReveal [revealDelay]="240">
+            <div class="service-icon-circle service-icon-indigo" aria-hidden="true">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3 class="service-title">Automation Solutions</h3>
+            <p class="service-desc">Smart valve timers, fertigation injectors, mobile pump controls &amp; block scheduling (Thozhan Ventures).</p>
+            <a routerLink="/services" fragment="ventures" class="service-link">→ Explore Automation</a>
+          </article>
+
+          <!-- 6. PVC & HDPE Pipes -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="300">
+            <div class="service-icon-circle service-icon-cyan" aria-hidden="true">
+              <i class="fa-solid fa-grip-lines"></i>
+            </div>
+            <h3 class="service-title">PVC &amp; HDPE Pipes</h3>
+            <p class="service-desc">ISI-marked high-pressure rigid PVC/HDPE main &amp; sub-main pipe networks built for field durability.</p>
+            <a routerLink="/services" fragment="ventures" class="service-link">→ View Piping</a>
+          </article>
+
+          <!-- 7. Solar Pumps & Motors -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="360">
             <div class="service-icon-circle service-icon-amber" aria-hidden="true">
               <i class="fa-solid fa-solar-panel"></i>
             </div>
-            <h3 class="service-title">Solar Pump</h3>
-            <p class="service-desc">Zero electricity cost. NABARD-supported solar agri pumping for bore wells and open wells.</p>
-            <a routerLink="/services" class="service-link" aria-label="Learn more about solar pump systems">→ Learn More</a>
+            <h3 class="service-title">Solar Pumps &amp; Motors</h3>
+            <p class="service-desc">High-efficiency AC/DC solar pumping sets and agricultural borewell motors with zero grid dependency.</p>
+            <a routerLink="/services" fragment="solar" class="service-link">→ View Solar &amp; Motors</a>
+          </article>
+
+          <!-- 8. Plumbing Accessories & Cars -->
+          <article class="service-card" role="listitem" appScrollReveal [revealDelay]="420">
+            <div class="service-icon-circle service-icon-slate" aria-hidden="true">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+            <h3 class="service-title">Plumbing Accessories &amp; Cars</h3>
+            <p class="service-desc">Precision irrigation valves, filters &amp; fittings plus Cars – Your Journey Partner under Thozhan Ventures.</p>
+            <a routerLink="/services" fragment="ventures" class="service-link">→ Explore All</a>
           </article>
         </div>
       </div>
@@ -172,7 +359,7 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
         </div>
         <div class="kpi-tile">
           <i class="fa-solid fa-award kpi-icon" aria-hidden="true"></i>
-          <div class="kpi-num">{{ stats()?.years_experience || 14 }}+</div>
+          <div class="kpi-num">{{ stats()?.years_experience || 3 }}+</div>
           <div class="kpi-lbl">Years of Excellence</div>
         </div>
       </div>
@@ -442,6 +629,74 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
       </div>
     </section>
 
+    <!-- ── 7B. ABOUT THOZHAN GROUP & WHY CHOOSE US ────────────────────────── -->
+    <section class="section section-mint group-about-section" aria-labelledby="group-about-heading">
+      <div class="container-wide">
+        <div class="group-split-grid">
+          <article class="group-card group-about-card" appScrollReveal [revealDelay]="0">
+            <div class="group-card-head">
+              <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+              <h2 id="group-about-heading">About Thozhan Group</h2>
+            </div>
+            <p class="group-copy">
+              Thozhan Group is committed to support farmers, build <strong>sustainable farms</strong> and provide advanced solutions in irrigation, automation and more.
+            </p>
+            <p class="group-copy">
+              With a vision to <strong>&ldquo;Grow Together&rdquo;</strong>, we bring together traditional wisdom and modern technology.
+            </p>
+            <div class="group-vision-pill">
+              <i class="fa-solid fa-sun-plant-wilt" aria-hidden="true"></i>
+              <span>Sustainable Agriculture... A Prosperous Future...</span>
+            </div>
+            <a routerLink="/about" class="btn btn-primary btn-sm">
+              About Us →
+            </a>
+          </article>
+
+          <article class="group-card why-choose-card" appScrollReveal [revealDelay]="100">
+            <div class="group-card-head head-why">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              <h2>Why Choose Us?</h2>
+            </div>
+            <ul class="why-list">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Trusted &amp; Experienced Team</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Government Subsidy Guidance (TANHODA &amp; PMKSY)</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Innovative &amp; Cost-Effective Solutions</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Complete Support &amp; After-Sales Service</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Committed to <strong>Grow Together</strong></span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 4-Pillar Trust & Direct Contact Strip -->
+        <div class="trust-pillars-bar">
+          <div class="pillar-item">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <span>Expert Consultation</span>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+            <span>Quality Products</span>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+            <span>Dedicated Support</span>
+          </div>
+          <div class="pillar-item">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <span>Long-Term Partnership</span>
+          </div>
+          <a href="tel:9489528432" class="pillar-call-btn">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span>
+              <small>Contact Us Today</small>
+              <strong>94895 28432</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── 8. CTA FOOTER BANNER ──────────────────────────────────── -->
     <section class="cta-banner" aria-labelledby="cta-heading">
       <div class="container-narrow cta-inner text-center">
@@ -667,10 +922,325 @@ import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.dir
       flex-shrink: 0;
     }
 
-    .service-icon-green { background: rgba(30,70,32,0.1); color: var(--brand-main); }
-    .service-icon-blue  { background: rgba(0,102,204,0.1); color: var(--water-blue); }
-    .service-icon-cyan  { background: rgba(0,188,212,0.1); color: #0097A7; }
-    .service-icon-amber { background: rgba(255,204,0,0.15); color: #B5740D; }
+    .service-icon-green { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .service-icon-blue  { background: rgba(37, 99, 235, 0.12); color: #2563EB; }
+    .service-icon-emerald { background: rgba(5, 150, 105, 0.14); color: #047857; }
+    .service-icon-teal  { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
+    .service-icon-indigo { background: rgba(99, 102, 241, 0.14); color: #4F46E5; }
+    .service-icon-cyan  { background: rgba(6, 182, 212, 0.14); color: #0284C7; }
+    .service-icon-amber { background: rgba(245, 158, 11, 0.16); color: #B45309; }
+    .service-icon-slate { background: rgba(30, 41, 59, 0.12); color: #0F172A; }
+
+    .trust-badge-gold {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: #FDE68A;
+    }
+
+    /* ── 1B. Two Divisions Showcase ─────────────────────────── */
+    .section-divisions {
+      background: #F1F5F9;
+      padding: 2.5rem 1.5rem 1.25rem;
+    }
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .division-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .division-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.18);
+    }
+    .division-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .division-head-pill {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .division-head-emerald { background: linear-gradient(135deg, #065F46 0%, #10B981 100%); }
+    .division-head-blue { background: linear-gradient(135deg, #0F172A 0%, #0284C7 100%); }
+    .division-split-body {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.25rem;
+      padding: 1.35rem;
+      align-items: start;
+    }
+    .brand-poster-box {
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+    .poster-emerald { background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%); border-color: #A7F3D0; }
+    .poster-blue { background: linear-gradient(180deg, #EFF6FF 0%, #E0F2FE 100%); border-color: #BAE6FD; }
+    .poster-logo-stage {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 0.6rem;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+    }
+    .poster-logo-img { max-height: 82px; width: auto; object-fit: contain; margin: 0 auto; }
+    .tv-badge-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #FFFFFF;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #BAE6FD;
+    }
+    .tv-titles { display: flex; flex-direction: column; line-height: 1.15; }
+    .tv-ta { font-size: 0.96rem; font-weight: 800; color: #0F172A; }
+    .tv-en { font-size: 0.84rem; font-weight: 800; color: #0369A1; letter-spacing: 0.04em; }
+    .poster-tamil-motto {
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #065F46;
+      text-align: center;
+    }
+    .poster-blue-motto { color: #0369A1; }
+    .poster-contact-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: #1E293B;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(15, 23, 42, 0.14);
+    }
+    .poster-contact-mini i { color: #059669; width: 14px; text-align: center; margin-right: 0.25rem; }
+    .poster-contact-mini.mini-blue i { color: #0284C7; }
+    .division-services-col { display: flex; flex-direction: column; gap: 0.9rem; }
+    .division-motto { font-size: 0.95rem; font-weight: 800; font-style: italic; margin: 0; }
+    .motto-emerald { color: #065F46; }
+    .motto-blue { color: #0369A1; }
+    .division-icon-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+    .division-icon-list li { display: flex; align-items: center; gap: 0.65rem; font-size: 0.9rem; font-weight: 700; color: #0F172A; }
+    .d-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .ico-green { background: #D1FAE5; color: #047857; }
+    .ico-blue { background: #E0F2FE; color: #0369A1; }
+    .division-actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+    .division-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .cta-emerald { background: #065F46; color: #FFFFFF; }
+    .cta-emerald:hover { background: #047857; }
+    .cta-subtle-green { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .cta-blue { background: #0369A1; color: #FFFFFF; }
+    .cta-blue:hover { background: #0284C7; }
+    .cta-subtle-blue { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+
+    /* Why Choose Thozhan Group? (5-Card Ribbon) */
+    .why-group-strip {
+      margin-top: 1.5rem;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.1);
+    }
+    .why-group-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .why-group-heading h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #0F172A; }
+    .why-group-heading span { font-size: 0.85rem; font-weight: 700; font-style: italic; color: #059669; }
+    .why-5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .why-5-card {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.3;
+    }
+    .why-5-card i {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #DCFCE7;
+      color: #059669;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1120px) {
+      .division-split-body { grid-template-columns: 1fr; }
+      .why-5-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .why-5-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── 7B. About Thozhan Group & Why Choose Us ────────────── */
+    .group-split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .group-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.1);
+    }
+    .group-card-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #065F46 0%, #10B981 100%);
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+    .group-card-head.head-why {
+      background: linear-gradient(135deg, #0F172A 0%, #0284C7 100%);
+    }
+    .group-card-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .group-copy {
+      color: #334155;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin: 0 0 0.85rem;
+    }
+    .group-vision-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+    .why-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .why-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .why-list i { color: #059669; font-size: 1rem; }
+
+    .trust-pillars-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #064E3B 0%, #0F172A 55%, #0C4A6E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.45);
+    }
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+    .pillar-item i { color: #38BDF8; font-size: 1.15rem; }
+    .pillar-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F59E0B, #FBBF24);
+      color: #0F172A;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .pillar-call-btn:hover { transform: translateY(-2px); }
+    .pillar-call-btn i { font-size: 1.2rem; }
+    .pillar-call-btn span { display: flex; flex-direction: column; line-height: 1.1; }
+    .pillar-call-btn small { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+    .pillar-call-btn strong { font-size: 1rem; font-weight: 800; }
+
+    @media (max-width: 960px) {
+      .divisions-grid,
+      .group-split-grid,
+      .trust-pillars-bar { grid-template-columns: 1fr; }
+    }
 
     .service-title {
       font-size: 1.0625rem;

@@ -783,7 +783,7 @@ export class PortalGatewayComponent implements AfterViewInit, OnDestroy {
       ctaLabel: 'Calculate Subsidy',
       route: '/calculator',
       icon: 'fa-calculator',
-      statusLabel: 'Serving 18 Tamil Nadu districts since 2012',
+      statusLabel: 'Serving 18 Tamil Nadu districts since 2023',
       accentTone: 'amber',
       specs: [
         { label: 'Small Farm', value: '100% Free' },

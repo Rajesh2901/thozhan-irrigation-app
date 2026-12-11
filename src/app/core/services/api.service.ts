@@ -194,7 +194,7 @@ export class ApiService {
   // ── Dashboard Stats ───────────────────────────────────────
   getDashboardStats(): Observable<DashboardStats> {
     return this.http.get<DashboardStats>(`${API_BASE}/stats/`).pipe(
-      catchError(() => of({ total_installations: 1200, total_farmers: 850, districts_covered: 18, years_experience: 14 }))
+      catchError(() => of({ total_installations: 1200, total_farmers: 850, districts_covered: 18, years_experience: 3 }))
     );
   }
 

@@ -30,45 +30,37 @@ interface Certification {
 
 const TIMELINE_EVENTS: TimelineEvent[] = [
   {
-    year: '2012',
-    title: 'Founded in Dindigul',
-    desc: 'Established by Jayachandran with 5 initial farmers in Seelapadi, bringing affordable micro-irrigation to small holdings.'
-  },
-  {
-    year: '2015',
-    title: 'First 200 Farmers Onboarded',
-    desc: 'Expanded across Dindigul district, specializing in banana and vegetable drip lateral grid installations.'
-  },
-  {
-    year: '2018',
-    title: 'TN Horticulture Authorized Dealer',
-    desc: 'Received official authorized dealer certification from the Tamil Nadu Horticulture Department under PMKSY.'
-  },
-  {
-    year: '2021',
-    title: 'Crossed ₹5 Crore in Installations',
-    desc: 'Surpassed ₹5 Crore in total subsidized irrigation infrastructure across 12 agro-climatic zones of Tamil Nadu.'
+    year: '2023',
+    title: 'Thozhan Irrigation Founded in Dindigul',
+    desc: 'Founded in 2023 by Proprietor T. Jayachandran at Seelapadi, Dindigul to bring precision drip, sprinkler, and transparent TANHODA / PMKSY subsidy support to farmers.'
   },
   {
     year: '2024',
-    title: 'Solar Agri-Pump Program Launched',
-    desc: 'Launched solar agricultural pumping solutions under NABARD, providing off-grid daylight drip irrigation to dryland farmers.'
+    title: 'TANHODA & Micro-Irrigation Growth',
+    desc: 'Expanded installation & engineering design across Dindigul and surrounding Tamil Nadu districts with BIS-certified drip and sprinkler networks.'
   },
   {
     year: '2026',
-    title: '1200+ Farmers Across 18 Districts',
-    desc: 'Operating across 18 districts with a 48-hour field assessment guarantee and 100% subsidy documentation clearance rate.',
+    title: 'Thozhan Ventures Founded & Group Integration',
+    desc: 'Thozhan Ventures launched in 2026 (Proprietor: Mothilal S) at Sathya Nagar, Dindigul — expanding Thozhan Group into Irrigation Automation, PVC & HDPE Pipes, Solar Pumps, Motors, Plumbing Accessories, and Cars.',
     isCurrent: true
   }
 ];
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: 'Jayachandran',
-    role: 'Founder & Principal Engineer',
+    name: 'T. Jayachandran',
+    role: 'Proprietor — Thozhan Irrigation (Founded 2023)',
     icon: 'fa-user-tie',
-    desc: '12+ years of irrigation engineering experience. TN Horticulture certified. Leads all hydraulic planning and farmer consultations.',
+    desc: 'Leads micro-irrigation design, TANHODA / PMKSY subsidy support, landscaping, and farmer consultations from Seelapadi, Dindigul (94895 28432).',
     accentColor: '#1E4620'
+  },
+  {
+    name: 'Mothilal S',
+    role: 'Proprietor — Thozhan Ventures (Founded 2026)',
+    icon: 'fa-gears',
+    desc: 'Leads Automation, PVC & HDPE Pipes, Solar Pumps, Motors & Pumps, Plumbing Accessories & Cars from 29 Sathya Nagar, Collectorate Back Side, Dindigul (+91 94438 80432).',
+    accentColor: '#0284C7'
   },
   {
     name: 'Field Installation Team',
@@ -157,13 +149,13 @@ const CERTIFICATIONS: Certification[] = [
 
         <span class="section-eyebrow eyebrow-dark">
           <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-          About Thozhan Irrigation / எங்களைப் பற்றி
+          About Thozhan Group • Tradition + Technology = Prosperity
         </span>
         <h1 class="hero-headline" id="about-hero-heading">
-          Empowering Tamil Nadu Farmers Since 2012
+          Grow Together... Building Sustainable Farms Since 2023
         </h1>
         <p class="hero-sub">
-          Government-authorized irrigation specialists serving 18+ districts across Tamil Nadu with PMKSY-subsidized micro-irrigation systems.
+          Uniting <strong>Thozhan Irrigation</strong> (Founded 2023 · Proprietor: T. Jayachandran) and <strong>Thozhan Ventures</strong> (Founded 2026 · Proprietor: Mothilal S) — smart irrigation, automation, piping, solar pumps &amp; farm consulting across Tamil Nadu.
         </p>
       </div>
     </section>
@@ -179,10 +171,10 @@ const CERTIFICATIONS: Certification[] = [
           </span>
           <h2 class="section-title" id="story-heading">Built on Farmer Trust</h2>
           <p>
-            Thozhan Irrigation was founded in 2012 in Dindigul by <strong>Jayachandran</strong>, a passionate agricultural engineer who saw small and marginal farmers struggling with inefficient flood irrigation while government subsidy schemes went unclaimed due to complex paperwork.
+            Thozhan Irrigation was founded in 2023 in Seelapadi, Dindigul by Proprietor <strong>T. Jayachandran</strong>, helping small and marginal farmers access water-saving micro-irrigation without getting stalled by complex subsidy paperwork.
           </p>
           <p class="mt-4">
-            Starting with just 5 farmers in Seelapadi, Thozhan grew into Tamil Nadu's most trusted micro-irrigation specialist by combining honest subsidy guidance with professional field engineering. Today, with <strong>GSTIN: 33BSXPJ5723P1ZX</strong>, we operate as a fully GST-registered, TN Horticulture-authorized business.
+            Guided by the motto <em>&ldquo;நீர் சேமிப்பு | விவசாய மேம்பாடு | வளமான எதிர்காலம்&rdquo;</em>, Thozhan Irrigation grew alongside <strong>Thozhan Ventures</strong> (founded in 2026 by Proprietor <strong>Mothilal S</strong>) to form <strong>Thozhan Group</strong> — combining tradition with modern automation, piping, solar pumping, and reliable agricultural hardware under <strong>GSTIN: 33BSXPJ5723P1ZX</strong>.
           </p>
           <p class="mt-4">
             Our mission is simple: every Tamil Nadu farmer — regardless of acreage or technical knowledge — should have access to the best irrigation technology, fully funded by the government schemes they're entitled to.
@@ -193,7 +185,7 @@ const CERTIFICATIONS: Certification[] = [
         <div class="story-facts">
           <div class="fact-card">
             <i class="fa-solid fa-calendar-check fact-icon" aria-hidden="true"></i>
-            <div class="fact-num">2012</div>
+            <div class="fact-num">2023</div>
             <div class="fact-lbl">Year Founded</div>
           </div>
           <div class="fact-card">
@@ -242,7 +234,7 @@ const CERTIFICATIONS: Certification[] = [
             </div>
             <h3 class="mv-title">Our Vision</h3>
             <p class="mv-text">
-              A fully irrigated Tamil Nadu farmland where no crop fails due to water scarcity, and every farmer benefits from modern precision agriculture through honest, affordable, government-backed services.
+              <em>Sustainable Agriculture... A Prosperous Future...</em> With our motto &ldquo;Grow Together&rdquo;, we unite traditional farming wisdom and modern automation technology so no crop fails due to water scarcity.
             </p>
           </div>
         </div>
@@ -727,7 +719,7 @@ const CERTIFICATIONS: Certification[] = [
     /* ── 6. Team Section ─────────────────────────────────────── */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1.5rem;
       margin-top: 1rem;
     }

@@ -315,7 +315,7 @@ class DashboardStatsView(APIView):
             "total_installations": max(completed_count, 0),
             "total_farmers": max(farmer_count, 0),
             "districts_covered": QuoteRequest.objects.values('district').distinct().count() or 18,
-            "years_experience": 13,  # Founded 2012, verified static value
+            "years_experience": 3,  # Founded 2023, verified since-2023 value
             "total_pending": QuoteRequest.objects.filter(status='PENDING').count(),
             "total_approved": QuoteRequest.objects.filter(status='APPROVED').count(),
         })

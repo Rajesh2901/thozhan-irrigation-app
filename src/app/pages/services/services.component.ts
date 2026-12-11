@@ -10,14 +10,14 @@ import { Product } from '../../core/models/interfaces';
   template: `
     <div class="services-wrapper">
       <!-- Header Banner -->
-      <section class="section section-dark text-center services-header">
+      <section class="section section-dark text-center services-header" id="drip">
         <div class="container-narrow">
           <span class="section-eyebrow eyebrow-dark">
-            <i class="fa-solid fa-certificate"></i> Government Authorized Equipment
+            <i class="fa-solid fa-certificate"></i> Thozhan Group • Irrigation &amp; Ventures
           </span>
-          <h1 class="section-title">Complete Irrigation Solutions for Every Farm</h1>
+          <h1 class="section-title">Complete Irrigation, Automation &amp; Allied Solutions</h1>
           <p class="section-subtitle">
-            Explore durable micro-irrigation systems engineered for high water uniformity, low pressure loss, and maximum crop yield across Tamil Nadu.
+            Explore BIS-certified micro-irrigation equipment under <strong>Thozhan Irrigation</strong> alongside farm automation, solar pumping, PVC piping, and automotive services under <strong>Thozhan Ventures</strong>.
           </p>
         </div>
       </section>
@@ -384,7 +384,7 @@ import { Product } from '../../core/models/interfaces';
                 <tr>
                   <td>
                     <div class="tech-cell">
-                      <i class="fa-solid fa-sprinkler text-blue"></i>
+                      <i class="fa-solid fa-cloud-showers-heavy text-blue"></i>
                       <div>
                         <strong>Micro Sprinklers</strong>
                         <span class="text-xs text-muted">Overhead misting</span>
@@ -435,6 +435,77 @@ import { Product } from '../../core/models/interfaces';
         </div>
       </section>
 
+      <!-- Thozhan Ventures & Expanded Divisions Section -->
+      <section class="section section-light ventures-showcase" id="ventures" aria-labelledby="ventures-heading">
+        <div class="container-wide">
+          <div class="section-header text-center">
+            <span class="section-eyebrow eyebrow-light">
+              <i class="fa-solid fa-gears"></i> Thozhan Ventures (Founded 2026) &amp; Group Services
+            </span>
+            <h2 class="section-title" id="ventures-heading">Build. Automate. Innovate.</h2>
+            <p class="section-subtitle">
+              <strong>Thozhan Irrigation</strong> (Founded 2023 · Proprietor: T. Jayachandran) &amp; <strong>Thozhan Ventures</strong> (Founded 2026 · Proprietor: Mothilal S) — Irrigation Automation, PVC &amp; HDPE Pipes, Solar Pumps, Motors, Plumbing Accessories &amp; Cars.
+            </p>
+          </div>
+
+          <div class="ventures-cards-grid" id="solar">
+            <article class="card-light venture-item-card">
+              <div class="venture-badge emerald"><i class="fa-solid fa-landmark"></i></div>
+              <h3>Government Subsidy (TANHODA &amp; PMKSY)</h3>
+              <p>Dedicated cell handling Patta, Chitta, Adangal, field GPS mapping &amp; ADH office submission for 75%–100% subsidy approval.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge emerald"><i class="fa-solid fa-tree"></i></div>
+              <h3>Landscaping &amp; Plantation</h3>
+              <p>Turnkey estate greening, automated pop-up lawn sprinklers, avenue plantations &amp; farm resort landscape engineering.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge teal"><i class="fa-solid fa-compass-drafting"></i></div>
+              <h3>Field Designing &amp; Consulting</h3>
+              <p>Hydraulic pressure zoning, contour elevation checks, pump head calculation &amp; crop-specific fertigation plans.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge blue"><i class="fa-solid fa-gears"></i></div>
+              <h3>Automation in Irrigation</h3>
+              <p>Smart solenoid valve controllers, timer automation, IoT pump starters &amp; uniform block-wise scheduling.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge cyan"><i class="fa-solid fa-grip-lines"></i></div>
+              <h3>PVC &amp; HDPE Pipes</h3>
+              <p>High-pressure rigid PVC &amp; HDPE main/sub-main lines, couplers, and agricultural conduit systems built for long life.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge amber"><i class="fa-solid fa-solar-panel"></i></div>
+              <h3>Solar Pumps &amp; Motors</h3>
+              <p>High-efficiency solar agricultural pumps, AC/DC motors &amp; MPPT controllers for reliable zero-grid daytime pumping.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge blue"><i class="fa-solid fa-wrench"></i></div>
+              <h3>Plumbing &amp; Irrigation Accessories</h3>
+              <p>Precision ball valves, screen/hydrocyclone filters, Venturi injectors, brass nozzles, and turnkey fitting accessories.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge emerald"><i class="fa-solid fa-plane-up"></i></div>
+              <h3>Agricultural Spray &amp; Survey Drones</h3>
+              <p>Terrain-guided multi-rotor agri drones for rapid foliar spraying, crop vigor mapping, and uniform aerial coverage.</p>
+            </article>
+            <article class="card-light venture-item-card">
+              <div class="venture-badge amber"><i class="fa-solid fa-tractor"></i></div>
+              <h3>Agricultural Equipment &amp; Machinery</h3>
+              <p>Farm trenchers, laser land levelers, mulch layers &amp; heavy-duty field preparation implements built for Tamil Nadu farms.</p>
+            </article>
+            <article class="card-light venture-item-card venture-wide">
+              <div class="venture-badge slate"><i class="fa-solid fa-car-side"></i></div>
+              <div>
+                <h3>Thozhan Ventures — Founded 2026 (Proprietor: Mothilal S) · Cars &amp; Multi-Solutions</h3>
+                <p>29 Sathya Nagar, Chettinayakanpatti Road, Collectorate Back Side, Dindigul - 624004 · <strong>+91 94438 80432</strong> · thozhanventures&#64;gmail.com</p>
+              </div>
+              <a href="tel:9443880432" class="btn btn-primary btn-sm">Call Ventures: +91 94438 80432</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Bottom Consultation Strip -->
       <section class="section section-cream text-center">
         <div class="container-narrow">
@@ -455,6 +526,64 @@ import { Product } from '../../core/models/interfaces';
     </div>
   `,
   styles: [`
+    .ventures-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .venture-item-card {
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .venture-item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .venture-item-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .venture-item-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .venture-wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
+      border-color: #BFDBFE;
+    }
+    .venture-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .venture-badge.emerald { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .venture-badge.teal { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
+    .venture-badge.blue { background: rgba(37, 99, 235, 0.14); color: #2563EB; }
+    .venture-badge.cyan { background: rgba(6, 182, 212, 0.14); color: #0284C7; }
+    .venture-badge.amber { background: rgba(245, 158, 11, 0.16); color: #B45309; }
+    .venture-badge.slate { background: rgba(15, 23, 42, 0.12); color: #0F172A; }
+
+    @media (max-width: 960px) {
+      .ventures-cards-grid { grid-template-columns: 1fr; }
+    }
+
     .services-header {
       padding: 4.5rem 1.5rem 4rem;
     }
@@ -1169,9 +1298,9 @@ export class ServicesComponent implements OnInit {
 
         <div class="footer">
           <div>
-            <strong>Thozhan Irrigation Central Hub</strong><br>
-            21-A, Vijaya Nagar, SSI ITI College Road, Seelapadi, Dindigul - 624 004<br>
-            Farmer Helpline: +91 94895 28432 | Email: thozhanirrigation@gmail.com
+            <strong>Thozhan Irrigation — Office</strong><br>
+            21A Vijaya Nagar, SSI ITI College, Seelapadi, Dindigul - 624004<br>
+            Phone: 94895 28432 | Email: thozhanirrigation@gmail.com | Insta: thozhan irrigation
           </div>
           <div style="text-align: right;">
             Official Spec Sheet · Generated on ${new Date().toLocaleDateString('en-IN')}<br>

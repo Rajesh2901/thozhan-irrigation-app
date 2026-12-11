@@ -34,8 +34,8 @@ import { ContactFormData } from '../../core/models/interfaces';
                   <i class="fa-solid fa-user-tie"></i>
                 </div>
                 <div>
-                  <h3 class="profile-name">ஜெயசந்திரன் (Jayachandran)</h3>
-                  <p class="profile-role">Managing Director & Irrigation Consultant</p>
+                  <h3 class="profile-name">T. Jayachandran (ஜெயசந்திரன்)</h3>
+                  <p class="profile-role">Proprietor — Thozhan Irrigation (Founded 2023)</p>
                 </div>
               </div>
 
@@ -43,8 +43,8 @@ import { ContactFormData } from '../../core/models/interfaces';
                 <div class="contact-item">
                   <div class="icon-wrap"><i class="fa-solid fa-phone"></i></div>
                   <div class="detail-text">
-                    <span class="label">Farmer Hotline</span>
-                    <a href="tel:9489528432" class="value">94895 28432</a> / <a href="tel:9443224855" class="value">94432 24855</a>
+                    <span class="label">Office Phone</span>
+                    <a href="tel:9489528432" class="value">94895 28432</a>
                   </div>
                 </div>
 
@@ -65,12 +65,21 @@ import { ContactFormData } from '../../core/models/interfaces';
                 </div>
 
                 <div class="contact-item">
+                  <div class="icon-wrap"><i class="fa-brands fa-instagram"></i></div>
+                  <div class="detail-text">
+                    <span class="label">Instagram</span>
+                    <a href="https://www.instagram.com/thozhanirrigation/" target="_blank" rel="noopener noreferrer" class="value">thozhan irrigation</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
                   <div class="icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
                   <div class="detail-text">
-                    <span class="label">Head Office Address</span>
+                    <span class="label">Office Address</span>
                     <span class="value">
-                      21-A, Vijaya Nagar, SSI ITI College Road,<br>
-                      Seelapadi, Dindigul — 624 004, Tamil Nadu
+                      <strong>Thozhan Irrigation</strong><br>
+                      21A Vijaya Nagar, SSI ITI College,<br>
+                      Seelapadi, Dindigul - 624004
                     </span>
                   </div>
                 </div>
@@ -97,7 +106,57 @@ import { ContactFormData } from '../../core/models/interfaces';
                    target="_blank"
                    rel="noopener noreferrer"
                    class="btn btn-whatsapp btn-full">
-                  <i class="fa-brands fa-whatsapp"></i> Message Directly on WhatsApp
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp Thozhan Irrigation
+                </a>
+              </div>
+
+              <!-- Second Division: Thozhan Ventures -->
+              <div class="ventures-contact-divider"></div>
+              <div class="profile-header mt-6">
+                <div class="avatar-circle ventures-avatar">
+                  <i class="fa-solid fa-gears"></i>
+                </div>
+                <div>
+                  <h3 class="profile-name">Mothilal S</h3>
+                  <p class="profile-role">Proprietor — Thozhan Ventures (Founded 2026)</p>
+                </div>
+              </div>
+
+              <div class="contact-entries-list">
+                <div class="contact-item">
+                  <div class="icon-wrap"><i class="fa-solid fa-phone"></i></div>
+                  <div class="detail-text">
+                    <span class="label">Thozhan Ventures Phone</span>
+                    <a href="tel:9443880432" class="value">94438 80432</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+                  <div class="detail-text">
+                    <span class="label">Thozhan Ventures Email</span>
+                    <a href="mailto:thozhanventures@gmail.com" class="value">thozhanventures&#64;gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="detail-text">
+                    <span class="label">Thozhan Ventures Office</span>
+                    <span class="value">
+                      29 Sathya Nagar, Chettinayakanpatti Road,<br>
+                      Collectorate Back Side, Dindigul - 624004
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <a href="https://wa.me/919443880432?text=Hello%20Thozhan%20Ventures,%20I%20would%20like%20to%20inquire%20about%20automation,%20PVC%20pipes,%20solar%20pumps,%20or%20automotive%20solutions."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline-light btn-full">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp Thozhan Ventures
                 </a>
               </div>
             </div>
@@ -280,7 +339,7 @@ import { ContactFormData } from '../../core/models/interfaces';
                 </span>
                 <h3 class="text-xl font-bold text-forest">Dindigul Central Operations Center</h3>
                 <p class="text-xs text-secondary">
-                  21-A, Vijaya Nagar, SSI ITI College Road, Seelapadi, Dindigul — 624 004, Tamil Nadu
+                  Thozhan Irrigation, 21A Vijaya Nagar, SSI ITI College, Seelapadi, Dindigul - 624004
                 </p>
               </div>
               <a href="https://maps.google.com/?q=Seelapadi,+Dindigul,+Tamil+Nadu+624004"
@@ -367,6 +426,15 @@ import { ContactFormData } from '../../core/models/interfaces';
       justify-content: center;
       font-size: 1.4rem;
       flex-shrink: 0;
+    }
+    .avatar-circle.ventures-avatar {
+      background-color: #E0F2FE;
+      color: #0284C7;
+    }
+    .ventures-contact-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin-top: 1.75rem;
     }
     .profile-name {
       font-size: 1.125rem;

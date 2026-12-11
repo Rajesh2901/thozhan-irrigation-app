@@ -938,7 +938,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
         total_installations: 0,
         total_farmers: 0,
         districts_covered: 18,
-        years_experience: 14,
+        years_experience: 3,
       });
     }
     const completed = await env.DB.prepare(
@@ -954,7 +954,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       total_installations: completed?.cnt ?? 0,
       total_farmers: farmers?.cnt ?? 0,
       districts_covered: (districts?.cnt ?? 0) || 18,
-      years_experience: 14,
+      years_experience: 3,
     });
   }
 
